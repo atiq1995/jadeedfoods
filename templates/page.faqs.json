@@ -9,9 +9,9 @@
     "shipping": {
       "type": "jadeed-faq-group",
       "blocks": {
-        "q1": { "type": "faq", "settings": { "question": "What shipping methods are available?", "answer": "<p>We offer standard and express shipping depending on your location.</p>", "open_by_default": true } },
-        "q2": { "type": "faq", "settings": { "question": "Do you ship internationally?", "answer": "<p>We currently serve Pakistan and selected GCC markets through partner channels.</p>" } },
-        "q3": { "type": "faq", "settings": { "question": "How long will it take to get my package?", "answer": "<p>Most orders are delivered within 2-5 working days after confirmation.</p>" } }
+        "q1": { "type": "faq", "settings": { "question": "What shipping methods are available?", "answer": "<p>We offer express shipping depending on your location.</p>", "open_by_default": true } },
+        "q2": { "type": "faq", "settings": { "question": "Do you ship internationally?", "answer": "<p>We currently serve Pakistan only.</p>" } },
+        "q3": { "type": "faq", "settings": { "question": "How long will it take to get my package?", "answer": "<p>Most orders are delivered within a few days, depending on the situation.</p>" } }
       },
       "block_order": ["q1", "q2", "q3"],
       "settings": { "heading": "Shipping" }
@@ -19,7 +19,7 @@
     "payment": {
       "type": "jadeed-faq-group",
       "blocks": {
-        "q1": { "type": "faq", "settings": { "question": "What payment methods are accepted?", "answer": "<p>We accept Cash on Delivery and online card payments where available.</p>", "open_by_default": true } },
+        "q1": { "type": "faq", "settings": { "question": "What payment methods are accepted?", "answer": "<p>We currently accept COD (Cash on Delivery) only.</p>", "open_by_default": true } },
         "q2": { "type": "faq", "settings": { "question": "Is buying online safe?", "answer": "<p>Yes. All checkout transactions are secured by Shopify's payment infrastructure.</p>" } }
       },
       "block_order": ["q1", "q2"],
