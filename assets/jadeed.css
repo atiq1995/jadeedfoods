@@ -848,6 +848,32 @@ cart-drawer .cart-drawer__overlay,
   line-height: 1.2;
 }
 
+/* Live-text badge: sized to match the original Figma lockup (299x41) */
+.jf-delivery-badge--live {
+  gap: 16px;
+}
+.jf-delivery-badge--live .jf-delivery-badge__truck {
+  display: block;
+  width: 53px !important;
+  height: 32px !important;
+  max-height: 32px;
+  flex-shrink: 0;
+}
+.jf-delivery-badge--live .jf-delivery-badge__text {
+  gap: 2px;
+}
+.jf-delivery-badge--live .jf-delivery-badge__label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.jf-delivery-badge--live .jf-delivery-badge__value {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
 @media (max-width: 1100px) {
   .jf-nav-bar .header__inline-menu .list-menu__item,
   .jf-nav-bar .header__inline-menu .header__menu-item,
@@ -861,6 +887,10 @@ cart-drawer .cart-drawer__overlay,
     width: min(240px, 26vw);
   }
   .jf-delivery-badge__value { font-size: 12px; }
+  .jf-delivery-badge--live { gap: 10px; }
+  .jf-delivery-badge--live .jf-delivery-badge__truck { width: 42px !important; height: 25px !important; }
+  .jf-delivery-badge--live .jf-delivery-badge__label { font-size: 12px; }
+  .jf-delivery-badge--live .jf-delivery-badge__value { font-size: 16px; }
 }
 
 /* Mobile drawer menu accents */

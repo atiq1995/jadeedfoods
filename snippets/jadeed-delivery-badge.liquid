@@ -1,14 +1,24 @@
 {%- comment -%}
-  Free Delivery badge — always use the Figma lockup SVG.
+  Free Delivery badge — truck artwork + live text from header settings
+  (Theme editor → Header → Jadeed delivery badge). The truck is cut from the
+  original Figma lockup (jadeed-free-delivery.svg, kept for reference).
   Custom delivery_icon uploads (product photos) break the header layout.
 {%- endcomment -%}
-<div class="jf-delivery-badge jf-delivery-badge--lockup">
+{%- liquid
+  assign delivery_label = section.settings.delivery_label | default: 'FREE DELIVERY'
+  assign delivery_value = section.settings.delivery_value | default: 'On Orders Above Rs. 2500'
+-%}
+<div class="jf-delivery-badge jf-delivery-badge--live">
   <img
-    class="jf-delivery-badge__lockup"
-    src="{{ 'jadeed-free-delivery.svg' | asset_url }}"
-    alt="{{ section.settings.delivery_label | default: 'FREE DELIVERY' }} {{ section.settings.delivery_value | default: 'Upto Order of Rs. 4999' }}"
-    width="299"
-    height="41"
+    class="jf-delivery-badge__truck"
+    src="{{ 'jadeed-free-delivery-truck.svg' | asset_url }}"
+    alt=""
+    width="53"
+    height="32"
     loading="eager"
   >
+  <span class="jf-delivery-badge__text">
+    <span class="jf-delivery-badge__label">{{ delivery_label | escape }}</span>
+    <span class="jf-delivery-badge__value">{{ delivery_value | escape }}</span>
+  </span>
 </div>

@@ -20,7 +20,7 @@
         "padding_bottom": 8,
         "show_delivery_badge": true,
         "delivery_label": "FREE DELIVERY",
-        "delivery_value": "Upto Order of Rs. 4999",
+        "delivery_value": "On Orders Above Rs. 2500",
         "login_label": "Login / Sign Up",
         "show_vendor_link": true,
         "vendor_link_label": "Become a Vendor",
