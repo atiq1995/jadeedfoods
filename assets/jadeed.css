@@ -108,9 +108,16 @@ cart-drawer.drawer,
 cart-drawer {
   z-index: 1200 !important;
 }
+/* Overlay sits INSIDE the drawer's stacking context: keep it below the panel,
+   otherwise every click in the cart lands on the overlay and closes it. */
 cart-drawer .cart-drawer__overlay,
 .cart-drawer__overlay {
-  z-index: 1199 !important;
+  z-index: 0 !important;
+}
+cart-drawer .drawer__inner,
+cart-drawer .drawer__inner-empty {
+  position: relative;
+  z-index: 1;
 }
 
 /* ---- Announcement bar — Figma 1:253 / 1:255 (#253a78, 39px, Inter 16px, #fff) ---- */
