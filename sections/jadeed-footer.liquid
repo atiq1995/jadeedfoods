@@ -102,19 +102,28 @@
     <div class="jf-footer__bottom-inner">
       <p class="jf-footer__copyright">{{ section.settings.copyright }}</p>
       {% if section.settings.show_social %}
+        {%- comment -%} Icons only show once their link is set in Theme settings → Social media. {%- endcomment -%}
         <div class="jf-footer__social">
-          <a href="{{ settings.social_instagram_link | default: '#' }}" aria-label="Instagram">
+          {%- if settings.social_instagram_link != blank -%}
+          <a href="{{ settings.social_instagram_link }}" aria-label="Instagram" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm6.5-.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg>
           </a>
-          <a href="{{ settings.social_twitter_link | default: '#' }}" aria-label="Twitter">
+          {%- endif -%}
+          {%- if settings.social_twitter_link != blank -%}
+          <a href="{{ settings.social_twitter_link }}" aria-label="Twitter" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h5.2l4 5.7L17.8 3H21l-6.7 7.7L21 21h-5.2l-4.3-6.1L6.2 21H3l7-8.1L3 3z"/></svg>
           </a>
-          <a href="{{ settings.social_facebook_link | default: '#' }}" aria-label="Facebook">
+          {%- endif -%}
+          {%- if settings.social_facebook_link != blank -%}
+          <a href="{{ settings.social_facebook_link }}" aria-label="Facebook" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg>
           </a>
-          <a href="{{ settings.social_youtube_link | default: '#' }}" aria-label="YouTube">
+          {%- endif -%}
+          {%- if settings.social_youtube_link != blank -%}
+          <a href="{{ settings.social_youtube_link }}" aria-label="YouTube" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12s0-3.4-.4-5a3 3 0 0 0-2.1-2.1C18.7 4.4 12 4.4 12 4.4s-6.7 0-8.5.5A3 3 0 0 0 1.4 7C1 8.6 1 12 1 12s0 3.4.4 5a3 3 0 0 0 2.1 2.1c1.8.5 8.5.5 8.5.5s6.7 0 8.5-.5a3 3 0 0 0 2.1-2.1c.4-1.6.4-5 .4-5zM10 15.5v-7l6 3.5-6 3.5z"/></svg>
           </a>
+          {%- endif -%}
         </div>
       {% endif %}
     </div>
