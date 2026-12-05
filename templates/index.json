@@ -42,6 +42,7 @@
     },
     "rich_aroma": {
       "type": "rich-aroma",
+      "disabled": true,
       "settings": {
         "title": "Rich Aroma. Perfect Taste.",
         "text": "From rich aroma to bold taste, our spices bring every dish to life with the perfect touch of tradition."
@@ -49,6 +50,7 @@
     },
     "best_selling_products": {
       "type": "best-selling-products",
+      "disabled": true,
       "blocks": {
         "prod_rice": { "type": "product_tile", "settings": { "title": "BEST SELLING RICE", "link": "/collections/rice" } },
         "prod_spices": { "type": "product_tile", "settings": { "title": "BEST SELLING SPICES", "link": "/collections/spices" } },
@@ -151,6 +153,7 @@
     },
     "blogs": {
       "type": "blogs",
+      "disabled": true,
       "blocks": {
         "blog_1": {
           "type": "manual_post",
