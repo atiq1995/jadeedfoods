@@ -51,7 +51,15 @@
     {%- elsif section.blocks.size == 0 -%}
       <div class="announcement-bar" role="region" aria-label="{{ 'sections.header.announcement' | t }}">
         <p class="announcement-bar__message">
-          <span>Welcome to Jadeed Foods Online Store!</span>
+          {%- comment -%} Client tagline artwork (white version of jadeed-tagline.png for the navy bar). {%- endcomment -%}
+          <img
+            class="jf-tagline"
+            src="{{ 'jadeed-tagline-white.png' | asset_url }}"
+            alt="کیونکہ جدید ہی معیار ہے™"
+            width="743"
+            height="120"
+            loading="eager"
+          >
         </p>
       </div>
     {%- elsif section.blocks.size > 1 -%}

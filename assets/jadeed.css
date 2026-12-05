@@ -183,6 +183,12 @@ cart-drawer .drawer__inner-empty {
   min-height: 0;
   margin: 0;
 }
+.announcement-bar .jf-tagline {
+  display: block;
+  height: 28px;
+  width: auto;
+  margin: 0 auto;
+}
 
 /* ---- Dawn header → cream bar + centered brand row ---- */
 
