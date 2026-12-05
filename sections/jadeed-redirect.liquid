@@ -1,0 +1,28 @@
+{%- comment -%}
+  Sends visitors from a retired page to its replacement (used on the old
+  /collections/special-deals page → Bundles & Deals). Not applied inside the
+  theme editor so the page can still be edited. Remove this section from the
+  template (and re-enable the old section) to restore the old page.
+{%- endcomment -%}
+{%- assign jf_redirect_to = section.settings.target | default: '/collections/bundles' -%}
+{%- if request.design_mode -%}
+  <div class="page-width" style="padding: 24px 16px; text-align: center;">
+    <p>Visitors to this page are sent to <a href="{{ jf_redirect_to }}">{{ jf_redirect_to }}</a>.</p>
+  </div>
+{%- else -%}
+  <meta http-equiv="refresh" content="0; url={{ jf_redirect_to }}">
+  <script>window.location.replace({{ jf_redirect_to | json }});</script>
+  <div class="page-width" style="padding: 48px 16px; text-align: center;">
+    <p><a href="{{ jf_redirect_to }}">Continue to {{ section.settings.label | escape }}</a></p>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Redirect",
+  "settings": [
+    { "type": "url", "id": "target", "label": "Send visitors to" },
+    { "type": "text", "id": "label", "label": "Link text (fallback)", "default": "Bundles & Deals" }
+  ]
+}
+{% endschema %}

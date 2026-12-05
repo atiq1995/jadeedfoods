@@ -78,7 +78,7 @@
       },
       "block_order": ["b1", "b2", "b3", "b4", "b5", "b6"],
       "settings": {
-        "heading": "Bundle Offers",
+        "heading": "Bundles & Deals",
         "button_label": "Add to cart"
       }
     }

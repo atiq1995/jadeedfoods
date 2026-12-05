@@ -1,7 +1,15 @@
 {
   "sections": {
+    "redirect": {
+      "type": "jadeed-redirect",
+      "settings": {
+        "target": "/collections/bundles",
+        "label": "Bundles & Deals"
+      }
+    },
     "special_deals": {
       "type": "special-deals",
+      "disabled": true,
       "blocks": {
         "deal_pepper": {
           "type": "deal",
@@ -36,5 +44,5 @@
       }
     }
   },
-  "order": ["special_deals"]
+  "order": ["redirect", "special_deals"]
 }
