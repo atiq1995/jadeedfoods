@@ -40,6 +40,7 @@
         },
         "i2": {
           "type": "info",
+          "disabled": true,
           "settings": {
             "title": "Customer service",
             "content": "<p>customercare@jadeedfoods.com<br>+92-51-111-JADEED</p>"
@@ -54,6 +55,7 @@
         },
         "i4": {
           "type": "info",
+          "disabled": true,
           "settings": {
             "title": "Media relations",
             "content": "<p>media@jadeedfoods.com</p>"
