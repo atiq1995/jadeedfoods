@@ -6467,6 +6467,8 @@ main[data-template="collection"] a.pagination__item.link {
 .jf-pdp .product-form__input--pill input[type='radio'].disabled + label {
   opacity: 0.45;
   cursor: not-allowed;
+  /* Client change #10: unavailable sizes (rice 1kg/10kg) stay visible but cannot be picked */
+  pointer-events: none;
 }
 
 /* ========== Bundle Offers (Special Deals page) ========== */

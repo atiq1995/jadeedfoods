@@ -37,7 +37,7 @@
           "type": "collapsible_tab",
           "settings": {
             "heading": "Ingredients",
-            "content": "<p>See packaging for full ingredient details and nutritional information.</p>",
+            "content": "<p>{{ product.metafields.custom.ingredients.value }}</p>",
             "icon": "leaf"
           }
         }

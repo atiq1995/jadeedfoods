@@ -218,6 +218,10 @@
                 {%- when 'custom_liquid' -%}
                   {{ block.settings.custom_liquid }}
                 {%- when 'collapsible_tab' -%}
+                  {%- comment -%} Skip tabs with nothing to show (e.g. Ingredients on bundles). {%- endcomment -%}
+                  {%- capture jf_tab_content -%}{{ block.settings.content }}{{ block.settings.page.content }}{%- endcapture -%}
+                  {%- assign jf_tab_text = jf_tab_content | strip_html | strip -%}
+                  {%- if jf_tab_text == blank -%}{%- continue -%}{%- endif -%}
                   <div class="product__accordion accordion quick-add-hidden" {{ block.shopify_attributes }}>
                     <details id="Details-{{ block.id }}-{{ section.id }}">
                       <summary>
