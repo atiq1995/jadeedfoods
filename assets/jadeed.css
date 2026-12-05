@@ -768,6 +768,12 @@ cart-drawer .drawer__inner-empty {
   color: var(--jf-red) !important;
   background: rgba(188, 32, 38, 0.08) !important;
 }
+/* Our Locations — 14 towns in two columns so the dropdown stays short */
+.jf-nav-bar .jf-nav-item--dropdown:hover > .jf-nav-dropdown--locations,
+.jf-nav-bar .jf-nav-item--dropdown:focus-within > .jf-nav-dropdown--locations {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(150px, auto));
+}
 
 /* Special Deals — yellow blink, bolder + bigger on peak */
 @keyframes jf-nav-flash {

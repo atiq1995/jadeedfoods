@@ -27,6 +27,7 @@
                 assign jf_rice_href = collections['rice'].url | default: '/collections/rice'
                 assign jf_spices_href = collections['spices'].url | default: '/collections/spices'
                 assign jf_bundles_href = collections['bundles'].url | default: '/collections/bundles'
+                assign jf_towns = 'Bhakkar,Fatehpur,Karachi,Khanewal,Lahore,Mansehra,Mardan,Multan,Rahim Yar Khan,Rawat,Sahiwal,Sargodha,Shahkot,Sheikhupura' | split: ','
               -%}
               <li>
                 <a href="{{ routes.root_url }}" class="menu-drawer__menu-item list-menu__item link link--text focus-inset">
@@ -81,16 +82,34 @@
               </li>
               <li>
                 <a
-                  href="/collections/special-deals"
+                  href="{{ jf_bundles_href }}"
                   class="menu-drawer__menu-item list-menu__item link link--text focus-inset jf-nav-flash"
                 >
-                  Special Deals
+                  Bundles &amp; Deals
                 </a>
               </li>
               <li>
-                <a href="{{ blogs['news'].url | default: '/blogs/news' }}" class="menu-drawer__menu-item list-menu__item link link--text focus-inset">
-                  Blog
-                </a>
+                <details id="Details-menu-drawer-our-locations">
+                  <summary class="menu-drawer__menu-item list-menu__item link link--text focus-inset">
+                    Our Locations
+                    <span class="svg-wrapper">
+                      {{- 'icon-caret.svg' | inline_asset_content -}}
+                    </span>
+                  </summary>
+                  <div class="menu-drawer__submenu has-submenu gradient motion-reduce" tabindex="-1">
+                    <div class="menu-drawer__inner-submenu">
+                      <ul class="menu-drawer__menu list-menu" role="list" tabindex="-1">
+                        {%- for town in jf_towns -%}
+                          <li>
+                            <a href="{{ routes.all_products_collection_url }}?location={{ town | handleize }}" class="menu-drawer__menu-item link link--text list-menu__item focus-inset">
+                              {{ town }}
+                            </a>
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                    </div>
+                  </div>
+                </details>
               </li>
               <li>
                 <a href="{{ jf_contact_href }}" class="menu-drawer__menu-item list-menu__item link link--text focus-inset">

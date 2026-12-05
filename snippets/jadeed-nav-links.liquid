@@ -1,6 +1,6 @@
 {% comment %}
   Desktop nav items for jf-nav-bar.
-  Our Products opens a dropdown; Special Deals gets a flash highlight.
+  Our Products and Our Locations open dropdowns; Bundles & Deals gets a flash highlight.
 {% endcomment %}
 {%- liquid
   assign jf_contact_href = pages['contact'].url | default: pages['contact-us'].url | default: '/pages/contact'
@@ -8,6 +8,7 @@
   assign jf_rice_href = collections['rice'].url | default: '/collections/rice'
   assign jf_spices_href = collections['spices'].url | default: '/collections/spices'
   assign jf_bundles_href = collections['bundles'].url | default: '/collections/bundles'
+  assign jf_towns = 'Bhakkar,Fatehpur,Karachi,Khanewal,Lahore,Mansehra,Mardan,Multan,Rahim Yar Khan,Rawat,Sahiwal,Sargodha,Shahkot,Sheikhupura' | split: ','
 -%}
 
 <li>
@@ -68,20 +69,37 @@
 
 <li>
   <a
-    href="/collections/special-deals"
-    class="header__menu-item list-menu__item link link--text focus-inset jf-nav-flash{% if request.path == '/collections/special-deals' %} list-menu__item--active{% endif %}"
+    href="{{ jf_bundles_href }}"
+    class="header__menu-item list-menu__item link link--text focus-inset jf-nav-flash{% if request.path == jf_bundles_href %} list-menu__item--active{% endif %}"
   >
-    <span>Special Deals</span>
+    <span>Bundles &amp; Deals</span>
   </a>
 </li>
 
-<li>
+{%- comment -%}
+  Our Locations (client change #3): each town opens the product catalogue.
+  ?location= keeps the chosen town in the URL for analytics / future per-town catalogues.
+{%- endcomment -%}
+<li class="jf-nav-item jf-nav-item--dropdown">
   <a
-    href="{{ blogs['news'].url | default: '/blogs/news' }}"
-    class="header__menu-item list-menu__item link link--text focus-inset"
+    href="{{ routes.all_products_collection_url }}"
+    id="HeaderMenu-our-locations"
+    class="header__menu-item list-menu__item link link--text focus-inset jf-nav-dropdown-trigger"
   >
-    <span>Blog</span>
+    <span>Our Locations</span>
   </a>
+  <ul id="HeaderMenu-MenuList-OurLocations" class="jf-nav-dropdown jf-nav-dropdown--locations" role="list">
+    {%- for town in jf_towns -%}
+      <li>
+        <a
+          href="{{ routes.all_products_collection_url }}?location={{ town | handleize }}"
+          class="header__menu-item list-menu__item link link--text focus-inset"
+        >
+          {{ town }}
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
 </li>
 
 <li>
