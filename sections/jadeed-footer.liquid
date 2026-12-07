@@ -75,7 +75,7 @@
                 else
                   assign default_key = 'insta_' | append: insta_index
                   capture thumb_url
-                    render 'jadeed-asset-url', key: default_key
+                    render 'jadeed-asset-url', key: default_key, size: '240x'
                   endcapture
                   assign thumb_url = thumb_url | strip
                 endif

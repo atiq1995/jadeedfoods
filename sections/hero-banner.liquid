@@ -4,15 +4,22 @@
     assign hero_bg = section.settings.background_image | image_url: width: 2400
   else
     assign hero_bg = 'HomePage.jpeg' | asset_url
+    capture hero_srcset
+      echo 'HomePage.jpeg' | asset_img_url: '750x' | append: ' 750w, '
+      echo 'HomePage.jpeg' | asset_img_url: '1100x' | append: ' 1100w, '
+      echo 'HomePage.jpeg' | asset_url | append: ' 1600w'
+    endcapture
   endif
 %}
 <section class="jf-hero jf-hero--web-banner"{% if section.settings.title != blank %} aria-label="{{ section.settings.title | escape }}"{% endif %}>
   <img
     class="jf-hero__media"
     src="{{ hero_bg }}"
+    {% if hero_srcset != blank %}srcset="{{ hero_srcset | strip }}" sizes="100vw"{% endif %}
     alt="Jadeed Foods products"
     width="3458"
     height="1553"
+    fetchpriority="high"
   >
   <div class="jf-container">
     <div class="jf-hero__content">

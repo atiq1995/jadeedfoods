@@ -1,73 +1,78 @@
 {%- comment -%}
   Returns theme asset URL for Jadeed default images.
   Usage: {% render 'jadeed-asset-url', key: 'category_rice' %}
+  Optional size (e.g. '800x') returns a resized CDN image instead of the original file.
+  Do not use size for SVG files.
 {%- endcomment -%}
 {%- case key -%}
-  {%- when 'hero' -%}{{ 'HomePage.jpeg' | asset_url }}
-  {%- when 'web_banner' -%}{{ 'HomePage.jpeg' | asset_url }}
-  {%- when 'category_rice' -%}{{ 'RiceMain.jpeg' | asset_url }}
-  {%- when 'category_spices' -%}{{ 'SpicesMain.jpeg' | asset_url }}
-  {%- when 'category_oil' -%}{{ 'OilMain-new-packs.jpg' | asset_url }}
-  {%- when 'category_bundles' -%}{{ 'bundle-spice-savings.jpg' | asset_url }}
-  {%- when 'deal_pepper' -%}{{ 'But-5-get-1.png' | asset_url }}
-  {%- when 'deal_flax' -%}{{ 'Jadeed-10-off-free-delivery.png' | asset_url }}
-  {%- when 'deal_pack' -%}{{ 'Voucher-500.png' | asset_url }}
-  {%- when 'deal_buy5' -%}{{ 'But-5-get-1.png' | asset_url }}
-  {%- when 'deal_delivery' -%}{{ 'Jadeed-10-off-free-delivery.png' | asset_url }}
-  {%- when 'deal_voucher' -%}{{ 'Voucher-500.png' | asset_url }}
-  {%- when 'rich_aroma' -%}{{ 'jadeed-rich-aroma.jpg' | asset_url }}
-  {%- when 'product_rice' -%}{{ 'jadeed-product-rice.jpg' | asset_url }}
-  {%- when 'product_spices' -%}{{ 'jadeed-product-spices.jpg' | asset_url }}
-  {%- when 'product_oil' -%}{{ 'jadeed-product-oil.jpg' | asset_url }}
-  {%- when 'plp_rice' -%}{{ 'jadeed-plp-rice.png' | asset_url }}
-  {%- when 'plp_spices' -%}{{ 'jadeed-plp-spices.png' | asset_url }}
-  {%- when 'plp_oil' -%}{{ 'jadeed-plp-oil.png' | asset_url }}
-  {%- when 'icon_rice' -%}{{ 'jadeed-icon-rice.png' | asset_url }}
-  {%- when 'icon_spices' -%}{{ 'jadeed-icon-spices.png' | asset_url }}
-  {%- when 'icon_oil' -%}{{ 'jadeed-icon-oil.png' | asset_url }}
-  {%- when 'lifestyle' -%}{{ 'jadeed-lifestyle-group.jpg' | asset_url }}
-  {%- when 'logo' -%}{{ 'jadeed-logo.png' | asset_url }}
-  {%- when 'delivery_truck' -%}{{ 'jadeed-delivery-truck.svg' | asset_url }}
-  {%- when 'free_delivery' -%}{{ 'jadeed-free-delivery.svg' | asset_url }}
-  {%- when 'blog_1' -%}{{ 'jadeed-blog-1.png' | asset_url }}
-  {%- when 'blog_2' -%}{{ 'jadeed-blog-2.png' | asset_url }}
-  {%- when 'blog_3' -%}{{ 'jadeed-blog-3.png' | asset_url }}
-  {%- when 'blog_4' -%}{{ 'jadeed-blog-4.png' | asset_url }}
-  {%- when 'blog_5' -%}{{ 'jadeed-blog-5.png' | asset_url }}
-  {%- when 'blog_6' -%}{{ 'jadeed-blog-6.png' | asset_url }}
-  {%- when 'insta_1' -%}{{ 'jadeed-insta-1.jpg' | asset_url }}
-  {%- when 'insta_2' -%}{{ 'jadeed-insta-2.jpg' | asset_url }}
-  {%- when 'insta_3' -%}{{ 'jadeed-insta-3.jpg' | asset_url }}
-  {%- when 'insta_4' -%}{{ 'jadeed-insta-4.jpg' | asset_url }}
-  {%- when 'insta_5' -%}{{ 'jadeed-insta-5.jpg' | asset_url }}
-  {%- when 'insta_6' -%}{{ 'jadeed-insta-6.jpg' | asset_url }}
-  {%- when 'testimonials_lockup' -%}{{ 'jadeed-testimonials-lockup.png' | asset_url }}
-  {%- when 'promo_consistency' -%}{{ 'jadeed-promo-consistency.jpg' | asset_url }}
-  {%- when 'about_hero' -%}{{ 'jadeed-about-hero.jpg' | asset_url }}
-  {%- when 'about_pillars_left' -%}{{ 'jadeed-about-pillars-left.jpg' | asset_url }}
-  {%- when 'about_timeline' -%}{{ 'jadeed-about-timeline.png' | asset_url }}
-  {%- when 'about_timeline_1' -%}{{ 'jadeed-about-timeline-1.jpg' | asset_url }}
-  {%- when 'about_timeline_2' -%}{{ 'jadeed-about-timeline-2.jpg' | asset_url }}
-  {%- when 'about_timeline_3' -%}{{ 'jadeed-about-timeline-3.jpg' | asset_url }}
-  {%- when 'stat_box' -%}{{ 'jf-stat-box.png' | asset_url }}
-  {%- when 'stat_store' -%}{{ 'jf-stat-store.png' | asset_url }}
-  {%- when 'stat_bag' -%}{{ 'jf-stat-bag.png' | asset_url }}
-  {%- when 'stat_money' -%}{{ 'jf-stat-money.png' | asset_url }}
-  {%- when 'contact_hero' -%}{{ 'CoontactUs.jpeg' | asset_url }}
-  {%- when 'contact_map' -%}{{ 'jadeed-contact-map.jpg' | asset_url }}
-  {%- when 'order_tracking_hero' -%}{{ 'jadeed-order-tracking-hero.jpg' | asset_url }}
-  {%- when 'login_hero' -%}{{ 'jadeed-login-hero.jpg' | asset_url }}
-  {%- when 'collection_hero' -%}{{ 'jadeed-collection-hero.jpg' | asset_url }}
-  {%- when 'collection_hero_rice' -%}{{ 'Web-banner-rice-2.png' | asset_url }}
-  {%- when 'collection_hero_spices' -%}{{ 'Web-banner-spices.png' | asset_url }}
-  {%- when 'collection_hero_oil' -%}{{ 'EdibleOil.jpeg' | asset_url }}
-  {%- when 'product_review_cta' -%}{{ 'jadeed-product-review-cta.jpg' | asset_url }}
-  {%- when 'legal_bg' -%}{{ 'jadeed-legal-bg.jpg' | asset_url }}
-  {%- when 'terms_bg' -%}{{ 'jadeed-terms-bg.jpg' | asset_url }}
-  {%- when 'wishlist_hero' -%}{{ 'jadeed-wishlist-hero.jpg' | asset_url }}
-  {%- when 'cart_hero' -%}{{ 'jadeed-cart-hero.jpg' | asset_url }}
-  {%- when 'faqs_hero' -%}{{ 'jadeed-faqs-hero.jpg' | asset_url }}
-  {%- when 'feedback_modal_bg' -%}{{ 'jadeed-feedback-modal-bg.jpg' | asset_url }}
-  {%- when 'feedback_reviews_bg' -%}{{ 'jadeed-feedback-reviews-bg.jpg' | asset_url }}
-  {%- else -%}{{ '' }}
+  {%- when 'hero' -%}{%- assign jf_file = 'HomePage.jpeg' -%}
+  {%- when 'web_banner' -%}{%- assign jf_file = 'HomePage.jpeg' -%}
+  {%- when 'category_rice' -%}{%- assign jf_file = 'RiceMain.jpeg' -%}
+  {%- when 'category_spices' -%}{%- assign jf_file = 'SpicesMain.jpeg' -%}
+  {%- when 'category_oil' -%}{%- assign jf_file = 'OilMain-new-packs.jpg' -%}
+  {%- when 'category_bundles' -%}{%- assign jf_file = 'bundle-spice-savings.jpg' -%}
+  {%- when 'deal_pepper' -%}{%- assign jf_file = 'But-5-get-1.png' -%}
+  {%- when 'deal_flax' -%}{%- assign jf_file = 'Jadeed-10-off-free-delivery.png' -%}
+  {%- when 'deal_pack' -%}{%- assign jf_file = 'Voucher-500.png' -%}
+  {%- when 'deal_buy5' -%}{%- assign jf_file = 'But-5-get-1.png' -%}
+  {%- when 'deal_delivery' -%}{%- assign jf_file = 'Jadeed-10-off-free-delivery.png' -%}
+  {%- when 'deal_voucher' -%}{%- assign jf_file = 'Voucher-500.png' -%}
+  {%- when 'rich_aroma' -%}{%- assign jf_file = 'jadeed-rich-aroma.jpg' -%}
+  {%- when 'product_rice' -%}{%- assign jf_file = 'jadeed-product-rice.jpg' -%}
+  {%- when 'product_spices' -%}{%- assign jf_file = 'jadeed-product-spices.jpg' -%}
+  {%- when 'product_oil' -%}{%- assign jf_file = 'jadeed-product-oil.jpg' -%}
+  {%- when 'plp_rice' -%}{%- assign jf_file = 'jadeed-plp-rice.png' -%}
+  {%- when 'plp_spices' -%}{%- assign jf_file = 'jadeed-plp-spices.png' -%}
+  {%- when 'plp_oil' -%}{%- assign jf_file = 'jadeed-plp-oil.png' -%}
+  {%- when 'icon_rice' -%}{%- assign jf_file = 'jadeed-icon-rice.png' -%}
+  {%- when 'icon_spices' -%}{%- assign jf_file = 'jadeed-icon-spices.png' -%}
+  {%- when 'icon_oil' -%}{%- assign jf_file = 'jadeed-icon-oil.png' -%}
+  {%- when 'lifestyle' -%}{%- assign jf_file = 'jadeed-lifestyle-group.jpg' -%}
+  {%- when 'logo' -%}{%- assign jf_file = 'jadeed-logo.png' -%}
+  {%- when 'delivery_truck' -%}{%- assign jf_file = 'jadeed-delivery-truck.svg' -%}
+  {%- when 'free_delivery' -%}{%- assign jf_file = 'jadeed-free-delivery.svg' -%}
+  {%- when 'blog_1' -%}{%- assign jf_file = 'jadeed-blog-1.png' -%}
+  {%- when 'blog_2' -%}{%- assign jf_file = 'jadeed-blog-2.png' -%}
+  {%- when 'blog_3' -%}{%- assign jf_file = 'jadeed-blog-3.png' -%}
+  {%- when 'blog_4' -%}{%- assign jf_file = 'jadeed-blog-4.png' -%}
+  {%- when 'blog_5' -%}{%- assign jf_file = 'jadeed-blog-5.png' -%}
+  {%- when 'blog_6' -%}{%- assign jf_file = 'jadeed-blog-6.png' -%}
+  {%- when 'insta_1' -%}{%- assign jf_file = 'jadeed-insta-1.jpg' -%}
+  {%- when 'insta_2' -%}{%- assign jf_file = 'jadeed-insta-2.jpg' -%}
+  {%- when 'insta_3' -%}{%- assign jf_file = 'jadeed-insta-3.jpg' -%}
+  {%- when 'insta_4' -%}{%- assign jf_file = 'jadeed-insta-4.jpg' -%}
+  {%- when 'insta_5' -%}{%- assign jf_file = 'jadeed-insta-5.jpg' -%}
+  {%- when 'insta_6' -%}{%- assign jf_file = 'jadeed-insta-6.jpg' -%}
+  {%- when 'testimonials_lockup' -%}{%- assign jf_file = 'jadeed-testimonials-lockup.png' -%}
+  {%- when 'promo_consistency' -%}{%- assign jf_file = 'jadeed-promo-consistency.jpg' -%}
+  {%- when 'about_hero' -%}{%- assign jf_file = 'jadeed-about-hero.jpg' -%}
+  {%- when 'about_pillars_left' -%}{%- assign jf_file = 'jadeed-about-pillars-left.jpg' -%}
+  {%- when 'about_timeline' -%}{%- assign jf_file = 'jadeed-about-timeline.png' -%}
+  {%- when 'about_timeline_1' -%}{%- assign jf_file = 'jadeed-about-timeline-1.jpg' -%}
+  {%- when 'about_timeline_2' -%}{%- assign jf_file = 'jadeed-about-timeline-2.jpg' -%}
+  {%- when 'about_timeline_3' -%}{%- assign jf_file = 'jadeed-about-timeline-3.jpg' -%}
+  {%- when 'stat_box' -%}{%- assign jf_file = 'jf-stat-box.png' -%}
+  {%- when 'stat_store' -%}{%- assign jf_file = 'jf-stat-store.png' -%}
+  {%- when 'stat_bag' -%}{%- assign jf_file = 'jf-stat-bag.png' -%}
+  {%- when 'stat_money' -%}{%- assign jf_file = 'jf-stat-money.png' -%}
+  {%- when 'contact_hero' -%}{%- assign jf_file = 'CoontactUs.jpeg' -%}
+  {%- when 'contact_map' -%}{%- assign jf_file = 'jadeed-contact-map.jpg' -%}
+  {%- when 'order_tracking_hero' -%}{%- assign jf_file = 'jadeed-order-tracking-hero.jpg' -%}
+  {%- when 'login_hero' -%}{%- assign jf_file = 'jadeed-login-hero.jpg' -%}
+  {%- when 'collection_hero' -%}{%- assign jf_file = 'jadeed-collection-hero.jpg' -%}
+  {%- when 'collection_hero_rice' -%}{%- assign jf_file = 'Web-banner-rice-2.png' -%}
+  {%- when 'collection_hero_spices' -%}{%- assign jf_file = 'Web-banner-spices.png' -%}
+  {%- when 'collection_hero_oil' -%}{%- assign jf_file = 'EdibleOil.jpeg' -%}
+  {%- when 'product_review_cta' -%}{%- assign jf_file = 'jadeed-product-review-cta.jpg' -%}
+  {%- when 'legal_bg' -%}{%- assign jf_file = 'jadeed-legal-bg.jpg' -%}
+  {%- when 'terms_bg' -%}{%- assign jf_file = 'jadeed-terms-bg.jpg' -%}
+  {%- when 'wishlist_hero' -%}{%- assign jf_file = 'jadeed-wishlist-hero.jpg' -%}
+  {%- when 'cart_hero' -%}{%- assign jf_file = 'jadeed-cart-hero.jpg' -%}
+  {%- when 'faqs_hero' -%}{%- assign jf_file = 'jadeed-faqs-hero.jpg' -%}
+  {%- when 'feedback_modal_bg' -%}{%- assign jf_file = 'jadeed-feedback-modal-bg.jpg' -%}
+  {%- when 'feedback_reviews_bg' -%}{%- assign jf_file = 'jadeed-feedback-reviews-bg.jpg' -%}
+  {%- else -%}{%- assign jf_file = '' -%}
 {%- endcase -%}
+{%- if jf_file != blank -%}
+  {%- if size != blank -%}{{ jf_file | asset_img_url: size }}{%- else -%}{{ jf_file | asset_url }}{%- endif -%}
+{%- endif -%}

@@ -1,20 +1,28 @@
 {% liquid
   assign hero_bg = ''
+  assign hero_bg_small = ''
+  assign hero_file = ''
   assign collection_handle = collection.handle | default: ''
 
   if section.settings.image != blank
     assign hero_bg = section.settings.image | image_url: width: 2400
   elsif collection_handle == 'rice'
-    assign hero_bg = 'Web-banner-rice-2.png' | asset_url
+    assign hero_file = 'Web-banner-rice-2.png'
   elsif collection_handle == 'spices' or collection_handle == 'spice'
-    assign hero_bg = 'Web-banner-spices.png' | asset_url
+    assign hero_file = 'Web-banner-spices.png'
   elsif collection_handle == 'oil'
-    assign hero_bg = 'EdibleOil.jpeg' | asset_url
+    assign hero_file = 'EdibleOil.jpeg'
   else
     capture hero_bg
       render 'jadeed-asset-url', key: 'collection_hero'
     endcapture
     assign hero_bg = hero_bg | strip
+  endif
+
+  # Category banners are huge originals (up to 3458px / 6.9MB): serve resized CDN copies.
+  if hero_file != blank
+    assign hero_bg = hero_file | asset_img_url: '2000x'
+    assign hero_bg_small = hero_file | asset_img_url: '900x'
   endif
 
   assign hero_title = section.settings.title
@@ -33,9 +41,17 @@
   endif
 %}
 
+{%- if hero_bg_small != blank -%}
+  <style>
+    @media (max-width: 749px) {
+      .jf-collection-hero[data-jf-bg-small] { background-image: url('{{ hero_bg_small }}') !important; }
+    }
+  </style>
+{%- endif -%}
 <section
   class="jf-collection-hero{% unless show_text %} jf-collection-hero--photo{% endunless %}{% if is_category_banner %} jf-collection-hero--web-banner{% endif %}"
   {% if hero_bg != blank %}style="background-image:url('{{ hero_bg }}');"{% endif %}
+  {% if hero_bg_small != blank %}data-jf-bg-small{% endif %}
   {% if collection != blank %}aria-label="{{ collection.title | escape }}"{% endif %}
 >
   {% if show_text %}

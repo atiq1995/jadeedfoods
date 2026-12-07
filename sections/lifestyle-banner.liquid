@@ -4,7 +4,17 @@
     assign bg_url = section.settings.image | image_url: width: 2400
   else
     assign bg_url = 'jadeed-lifestyle-group.jpg' | asset_url
+    capture bg_srcset
+      echo 'jadeed-lifestyle-group.jpg' | asset_img_url: '750x' | append: ' 750w, '
+      echo 'jadeed-lifestyle-group.jpg' | asset_img_url: '1200x' | append: ' 1200w, '
+      echo 'jadeed-lifestyle-group.jpg' | asset_url | append: ' 1727w'
+    endcapture
   endif
+  capture leaf_srcset
+    echo 'jadeed-lifestyle-clean-aligned.jpg' | asset_img_url: '750x' | append: ' 750w, '
+    echo 'jadeed-lifestyle-clean-aligned.jpg' | asset_img_url: '1200x' | append: ' 1200w, '
+    echo 'jadeed-lifestyle-clean-aligned.jpg' | asset_url | append: ' 1727w'
+  endcapture
 %}
 <section class="jf-lifestyle" aria-label="{{ section.settings.heading | escape }}">
   {% if section.settings.heading != blank %}
@@ -13,17 +23,22 @@
   <img
     class="jf-lifestyle__base"
     src="{{ bg_url }}"
+    {% if bg_srcset != blank %}srcset="{{ bg_srcset | strip }}" sizes="100vw"{% endif %}
     alt=""
     width="1727"
     height="931"
+    loading="lazy"
     decoding="async"
   >
   <img
     class="jf-lifestyle__leaf"
     src="{{ 'jadeed-lifestyle-clean-aligned.jpg' | asset_url }}"
+    srcset="{{ leaf_srcset | strip }}"
+    sizes="100vw"
     alt=""
     width="1727"
     height="931"
+    loading="lazy"
     decoding="async"
     aria-hidden="true"
   >

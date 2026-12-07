@@ -34,7 +34,7 @@
             assign card_bg_url = card_image | image_url: width: 1200
           elsif default_key != blank
             capture card_bg_url
-              render 'jadeed-asset-url', key: default_key
+              render 'jadeed-asset-url', key: default_key, size: '800x'
             endcapture
             assign card_bg_url = card_bg_url | strip
           endif
