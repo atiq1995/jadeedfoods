@@ -27,9 +27,33 @@
           {%- render 'price', product: card_product, price_class: '', show_compare_at_price: true -%}
         </p>
       </div>
-      <a href="{{ card_product.url }}" class="jf-pdp-related-card__btn">
-        {{ button_label | default: 'Buy Now' }}
-      </a>
+      {%- liquid
+        # Same hero size as product cards: 5kg / 5 Liter, else first available
+        assign jf_buy_variant = nil
+        for v in card_product.variants
+          assign vt = v.title | downcase
+          if vt contains '5kg' or vt contains '5 kg' or vt contains '5 liter' or vt contains '5 litre'
+            assign jf_buy_variant = v
+            break
+          endif
+        endfor
+        if jf_buy_variant == nil
+          assign jf_buy_variant = card_product.selected_or_first_available_variant
+        endif
+        assign jf_coming_soon = false
+        if card_product.price_max == 0
+          assign jf_coming_soon = true
+        endif
+      -%}
+      {%- if jf_coming_soon -%}
+        <span class="jf-pdp-related-card__btn" aria-disabled="true">Coming Soon</span>
+      {%- else -%}
+        {% render 'jadeed-buy-now-form',
+          variant: jf_buy_variant,
+          button_class: 'jf-pdp-related-card__btn',
+          label: button_label
+        %}
+      {%- endif -%}
     </div>
   </article>
 {%- endif -%}
