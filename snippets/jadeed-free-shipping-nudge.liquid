@@ -1,0 +1,107 @@
+{%- comment -%}
+  Free-delivery nudge: when a shopper clicks Checkout (cart drawer or cart page)
+  with a cart under the free-delivery threshold, show a popup suggesting they add
+  more. "Continue to checkout" goes straight on. Buy Now buttons skip this.
+  Threshold and fee mirror the shipping rates in Shopify (Settings → Shipping).
+{%- endcomment -%}
+{%- liquid
+  assign jf_free_threshold = 2500
+  assign jf_free_label = '2,500'
+  assign jf_delivery_fee = 200
+-%}
+<div
+  id="jf-ship-nudge"
+  class="jf-ship-nudge"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="jf-ship-nudge-title"
+  data-threshold="{{ jf_free_threshold | times: 100 }}"
+  hidden
+>
+  <div class="jf-ship-nudge__backdrop" data-nudge-close></div>
+  <div class="jf-ship-nudge__panel">
+    <button type="button" class="jf-ship-nudge__close" aria-label="Close" data-nudge-close>&times;</button>
+    <img
+      class="jf-ship-nudge__truck"
+      src="{{ 'jadeed-free-delivery-truck.svg' | asset_url }}"
+      alt=""
+      width="53"
+      height="32"
+      loading="lazy"
+    >
+    <h2 id="jf-ship-nudge-title" class="jf-ship-nudge__title">You're almost there!</h2>
+    <p class="jf-ship-nudge__text">
+      Add <strong class="jf-ship-nudge__remaining">Rs. 0</strong> more to your cart and get
+      <strong>FREE delivery</strong>.
+    </p>
+    <div class="jf-ship-nudge__bar" aria-hidden="true"><span class="jf-ship-nudge__fill"></span></div>
+    <p class="jf-ship-nudge__small">
+      Orders under Rs. {{ jf_free_label }} have a Rs. {{ jf_delivery_fee }} delivery charge.
+    </p>
+    <div class="jf-ship-nudge__actions">
+      <a href="{{ routes.collections_url }}" class="jf-ship-nudge__btn jf-ship-nudge__btn--primary">Add more products</a>
+      <a href="{{ routes.root_url }}checkout" class="jf-ship-nudge__btn jf-ship-nudge__btn--ghost" data-nudge-continue>Continue to checkout</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var nudge = document.getElementById('jf-ship-nudge');
+    if (!nudge) return;
+    var threshold = parseInt(nudge.dataset.threshold, 10);
+    var lastFocus = null;
+
+    function fmt(paisa) {
+      return 'Rs. ' + Math.ceil(paisa / 100).toLocaleString('en-US');
+    }
+    function open(total) {
+      nudge.querySelector('.jf-ship-nudge__remaining').textContent = fmt(threshold - total);
+      nudge.querySelector('.jf-ship-nudge__fill').style.width = Math.min(100, Math.round((total / threshold) * 100)) + '%';
+      lastFocus = document.activeElement;
+      nudge.hidden = false;
+      document.documentElement.classList.add('jf-ship-nudge-open');
+      nudge.querySelector('.jf-ship-nudge__btn--primary').focus();
+    }
+    function close() {
+      nudge.hidden = true;
+      document.documentElement.classList.remove('jf-ship-nudge-open');
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    nudge.addEventListener('click', function (e) {
+      if (e.target.closest('[data-nudge-close]')) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !nudge.hidden) close();
+    });
+
+    // Capture phase so this runs before the cart form submits.
+    document.addEventListener(
+      'click',
+      function (e) {
+        var btn = e.target.closest('button[name="checkout"], input[name="checkout"]');
+        if (!btn || btn.disabled || btn.dataset.nudgeChecked === '1') return;
+        e.preventDefault();
+        e.stopPropagation();
+        fetch('{{ routes.cart_url }}.js', { credentials: 'same-origin' })
+          .then(function (r) { return r.json(); })
+          .then(function (cart) {
+            if (cart.item_count > 0 && cart.total_price < threshold) {
+              open(cart.total_price);
+            } else {
+              proceed(btn);
+            }
+          })
+          .catch(function () { proceed(btn); });
+      },
+      true
+    );
+
+    function proceed(btn) {
+      btn.dataset.nudgeChecked = '1';
+      btn.click();
+      setTimeout(function () { delete btn.dataset.nudgeChecked; }, 1000);
+    }
+  })();
+</script>

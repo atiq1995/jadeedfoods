@@ -7057,3 +7057,117 @@ main[data-template="collection"]:has(.jf-bundle-offers) .content-for-layout,
     margin: 0 auto;
   }
 }
+
+/* ========== Free-delivery nudge popup (checkout under Rs. 2,500) ========== */
+.jf-ship-nudge[hidden] { display: none !important; }
+.jf-ship-nudge {
+  position: fixed;
+  inset: 0;
+  z-index: 1300; /* above cart drawer (1200) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.jf-ship-nudge__backdrop {
+  display: block !important; /* Dawn hides empty divs */
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 24, 52, 0.6);
+}
+.jf-ship-nudge__panel {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  background: var(--jf-cream, #fffbeb);
+  border-radius: 20px;
+  padding: 32px 28px 26px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+  color: var(--jf-navy, #253a78);
+}
+.jf-ship-nudge__close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  border: 0;
+  background: none;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--jf-navy, #253a78);
+  cursor: pointer;
+}
+.jf-ship-nudge__truck {
+  box-sizing: content-box;
+  width: 53px;
+  height: 32px;
+  padding: 18px 16px;
+  border-radius: 50%;
+  background: var(--jf-navy, #253a78);
+  margin: 0 auto 14px;
+  display: block;
+}
+.jf-ship-nudge__title {
+  margin: 0 0 8px;
+  font-family: var(--jf-font-heading);
+  font-size: 28px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--jf-red, #bc2026);
+}
+.jf-ship-nudge__text {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--jf-navy, #253a78);
+}
+.jf-ship-nudge__bar {
+  height: 10px;
+  border-radius: 99px;
+  background: rgba(37, 58, 120, 0.15);
+  overflow: hidden;
+  margin: 0 0 8px;
+}
+.jf-ship-nudge__fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: var(--jf-red, #bc2026);
+  transition: width 0.4s ease;
+}
+.jf-ship-nudge__small {
+  margin: 0 0 20px;
+  font-size: 13px;
+  opacity: 0.8;
+}
+.jf-ship-nudge__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.jf-ship-nudge__btn {
+  display: block;
+  padding: 14px 18px;
+  border-radius: 88px;
+  font-family: var(--jf-font-heading);
+  font-weight: 700;
+  font-size: 16px;
+  text-transform: uppercase;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+.jf-ship-nudge__btn--primary {
+  background: var(--jf-red, #bc2026);
+  color: #fff;
+}
+.jf-ship-nudge__btn--ghost {
+  border: 2px solid var(--jf-navy, #253a78);
+  color: var(--jf-navy, #253a78);
+}
+html.jf-ship-nudge-open { overflow: hidden; }
+
+/* Buy Now forms (straight to checkout) fill the card button slot */
+.quick-add .jf-buy-now-form { width: 100%; margin: 0; }
+.jf-pdp-related-card__body .jf-buy-now-form { margin-top: auto; display: flex; }
+.jf-pdp-related-card__body .jf-buy-now-form .jf-pdp-related-card__btn { width: 100%; cursor: pointer; }
