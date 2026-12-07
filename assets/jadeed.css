@@ -7169,9 +7169,21 @@ main[data-template="collection"]:has(.jf-bundle-offers) .content-for-layout,
 html.jf-ship-nudge-open { overflow: hidden; }
 
 /* Buy Now forms (straight to checkout) fill the card button slot */
-.quick-add .jf-buy-now-form { width: 100%; margin: 0; }
-.jf-pdp-related-card__body .jf-buy-now-form { margin-top: auto; display: flex; }
-.jf-pdp-related-card__body .jf-buy-now-form .jf-pdp-related-card__btn { width: 100%; cursor: pointer; }
+/* Buy Now forms (add to cart + open cart drawer) fill the card button slot */
+.quick-add .jf-buy-now,
+.quick-add .jf-buy-now-form { display: block; width: 100%; margin: 0; }
+.jf-pdp-related-card__body .jf-buy-now { margin-top: auto; display: flex; }
+.jf-pdp-related-card__body .jf-buy-now-form { display: flex; width: 100%; }
+.jf-pdp-related-card__body .jf-buy-now-form .jf-pdp-related-card__btn { width: 100%; cursor: pointer; position: relative; }
+.jf-pdp-related-card__btn.loading > span:first-child { visibility: hidden; }
+.jf-pdp-related-card__btn .loading__spinner {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 22px;
+  height: 22px;
+}
+.jf-pdp-related-card__btn .loading__spinner.hidden { display: none; }
 
 /* ========== Be a Distributor — online distribution inquiry form ========== */
 .jf-dist {

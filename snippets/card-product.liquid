@@ -368,14 +368,16 @@
                   variant: jf_card_buy_variant,
                   form_id: product_form_id,
                   button_class: jf_buy_btn_class,
-                  label: 'Buy Now'
+                  label: 'Buy Now',
+                  section_id: section_id
                 %}
               {%- elsif template.name == 'collection' -%}
                 {% render 'jadeed-buy-now-form',
                   variant: card_product.selected_or_first_available_variant,
                   form_id: product_form_id,
                   button_class: jf_buy_btn_class,
-                  label: 'Buy Now'
+                  label: 'Buy Now',
+                  section_id: section_id
                 %}
               {%- else -%}
                 <product-form data-section-id="{{ section.id }}">
@@ -473,7 +475,8 @@
                   variant: jf_card_buy_variant,
                   form_id: product_form_id,
                   button_class: 'quick-add__submit button button--full-width button--secondary',
-                  label: 'Buy Now'
+                  label: 'Buy Now',
+                  section_id: section_id
                 %}
               </div>
             {% endif %}

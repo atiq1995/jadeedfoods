@@ -1,22 +1,31 @@
 {%- comment -%}
-  Buy Now: adds one unit of `variant` to the cart, then goes straight to checkout.
-  Plain form (no JS needed). Shopify's /cart/add honours return_to.
+  Buy Now: adds one unit of `variant` to the cart and opens the cart drawer
+  (Dawn's <product-form> AJAX add). From the drawer the shopper clicks Checkout,
+  where the free-delivery popup (jadeed-free-shipping-nudge) applies.
+  Without JS the form posts to /cart/add and lands on the cart page.
 
-  Usage: {% render 'jadeed-buy-now-form', variant: v, button_class: '...', label: 'Buy Now', form_id: '...' %}
+  Usage: {% render 'jadeed-buy-now-form', variant: v, button_class: '...', label: 'Buy Now', form_id: '...', section_id: section.id %}
 {%- endcomment -%}
-<form action="{{ routes.cart_add_url }}" method="post" class="jf-buy-now-form"{% if form_id %} id="{{ form_id }}"{% endif %}>
-  <input type="hidden" name="id" value="{{ variant.id }}">
-  <input type="hidden" name="quantity" value="1">
-  <input type="hidden" name="return_to" value="/checkout">
-  <button
-    type="submit"
-    class="{{ button_class }}"
-    {% if variant.available == false %}disabled{% endif %}
-  >
-    {%- if variant.available -%}
-      {{ label | default: 'Buy Now' }}
-    {%- else -%}
-      {{ 'products.product.sold_out' | t }}
-    {%- endif -%}
-  </button>
-</form>
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+<product-form class="jf-buy-now" data-section-id="{{ section_id }}" data-hide-errors="true">
+  <form action="{{ routes.cart_add_url }}" method="post" class="jf-buy-now-form form" data-type="add-to-cart-form"{% if form_id %} id="{{ form_id }}"{% endif %}>
+    <input type="hidden" name="id" value="{{ variant.id }}" class="product-variant-id">
+    <input type="hidden" name="quantity" value="1">
+    <button
+      type="submit"
+      name="add"
+      class="{{ button_class }}"
+      {% if variant.available == false %}disabled{% endif %}
+    >
+      <span>
+        {%- if variant.available -%}
+          {{ label | default: 'Buy Now' }}
+        {%- else -%}
+          {{ 'products.product.sold_out' | t }}
+        {%- endif -%}
+      </span>
+      <span class="sold-out-message hidden">{{ 'products.product.sold_out' | t }}</span>
+      {%- render 'loading-spinner' -%}
+    </button>
+  </form>
+</product-form>
