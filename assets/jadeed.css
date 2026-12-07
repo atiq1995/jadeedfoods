@@ -3025,6 +3025,7 @@ main[data-template="cart"] .cart-item__error {
   text-transform: uppercase;
   font-size: clamp(40px, 5vw, 64px);
   margin: 0;
+  color: inherit; /* cream from .jf-page-hero; Dawn's h1 colour made it dark grey on red */
 }
 .jf-page-content {
   max-width: 900px;
@@ -7171,3 +7172,137 @@ html.jf-ship-nudge-open { overflow: hidden; }
 .quick-add .jf-buy-now-form { width: 100%; margin: 0; }
 .jf-pdp-related-card__body .jf-buy-now-form { margin-top: auto; display: flex; }
 .jf-pdp-related-card__body .jf-buy-now-form .jf-pdp-related-card__btn { width: 100%; cursor: pointer; }
+
+/* ========== Be a Distributor — online distribution inquiry form ========== */
+.jf-dist {
+  background: var(--jf-cream, #fffbeb);
+  padding: 56px 0 80px;
+  color: var(--jf-navy, #253a78);
+}
+.jf-dist .jf-container { max-width: 980px; }
+.jf-dist__intro { text-align: center; margin-bottom: 32px; }
+.jf-dist__heading {
+  margin: 0 0 10px;
+  font-family: var(--jf-font-heading);
+  font-weight: 700;
+  font-size: clamp(28px, 3.4vw, 40px);
+  text-transform: uppercase;
+  color: var(--jf-navy, #253a78);
+}
+.jf-dist__lead { margin: 0 auto; max-width: 620px; font-size: 16px; line-height: 1.5; color: #333; }
+.jf-dist__group {
+  margin: 0 0 24px;
+  padding: 0;
+  border: 1px solid rgba(37, 58, 120, 0.18);
+  border-radius: 14px;
+  background: #fff;
+  overflow: hidden;
+}
+.jf-dist__legend {
+  float: left; /* lets the legend act as a full-width header bar */
+  width: 100%;
+  margin: 0;
+  padding: 12px 22px;
+  background: var(--jf-navy, #253a78);
+  color: #fff;
+  font-family: var(--jf-font-heading);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.jf-dist__grid {
+  clear: both;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 24px;
+  padding: 22px;
+}
+.jf-dist__field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.jf-dist__field--full { grid-column: 1 / -1; }
+.jf-dist__field > label,
+.jf-dist__label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--jf-navy, #253a78);
+}
+.jf-dist__field > label span { color: var(--jf-red, #bc2026); }
+.jf-dist__field input[type='text'],
+.jf-dist__field input[type='tel'],
+.jf-dist__field input[type='email'],
+.jf-dist__field input[type='number'] {
+  width: 100%;
+  height: 48px;
+  padding: 0 18px;
+  border: 1px solid rgba(37, 58, 120, 0.35);
+  border-radius: 10px;
+  background: #f4f6fb;
+  font: 400 15px/1.4 var(--jf-font-body);
+  color: #111;
+  box-shadow: none;
+  outline: none;
+}
+.jf-dist__field input:focus {
+  border-color: var(--jf-navy, #253a78);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(37, 58, 120, 0.15);
+}
+.jf-dist__choices { display: flex; flex-wrap: wrap; gap: 10px; }
+.jf-dist__chip { position: relative; cursor: pointer; }
+.jf-dist__chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.jf-dist__chip span {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 1.5px solid rgba(37, 58, 120, 0.35);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--jf-navy, #253a78);
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.jf-dist__chip input:checked + span {
+  background: var(--jf-navy, #253a78);
+  border-color: var(--jf-navy, #253a78);
+  color: #fff;
+}
+.jf-dist__chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(37, 58, 120, 0.3); }
+.jf-dist__actions { text-align: center; margin-top: 8px; }
+.jf-dist__submit {
+  min-width: 260px;
+  padding: 16px 32px;
+  border: 0;
+  border-radius: 88px;
+  background: var(--jf-red, #bc2026);
+  color: #fff;
+  font-family: var(--jf-font-heading);
+  font-weight: 700;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+}
+.jf-dist__submit:hover { background: #9e1a20; }
+.jf-dist__note { margin: 10px 0 0; font-size: 13px; color: #666; }
+.jf-dist__success,
+.jf-dist__errors {
+  max-width: 640px;
+  margin: 0 auto 24px;
+  padding: 24px;
+  border-radius: 14px;
+  text-align: center;
+}
+.jf-dist__success { background: #fff; border: 2px solid var(--jf-navy, #253a78); }
+.jf-dist__success h3 {
+  margin: 0 0 8px;
+  font-family: var(--jf-font-heading);
+  font-size: 28px;
+  text-transform: uppercase;
+  color: var(--jf-red, #bc2026);
+}
+.jf-dist__errors { background: #fdecec; color: var(--jf-red, #bc2026); }
+@media (max-width: 749px) {
+  .jf-dist { padding: 36px 0 56px; }
+  .jf-dist__grid { grid-template-columns: 1fr; padding: 18px; }
+  .jf-dist__submit { width: 100%; min-width: 0; }
+}
