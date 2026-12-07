@@ -9,9 +9,11 @@
         {% render 'jadeed-nav-links' %}
 
         {%- if section.settings.show_vendor_link -%}
+          {%- comment -%} The url setting comes through empty in this snippet, so fall back to the distributor page. {%- endcomment -%}
+          {%- assign jf_partner_href = section.settings.vendor_link_url | default: pages['become-a-distributor'].url | default: '/pages/become-a-distributor' -%}
           <li>
             <a
-              href="{{ section.settings.vendor_link_url | default: '#' }}"
+              href="{{ jf_partner_href }}"
               class="header__menu-item list-menu__item link link--text focus-inset"
             >
               <span>{{ section.settings.vendor_link_label | escape }}</span>

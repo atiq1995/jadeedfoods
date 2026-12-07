@@ -112,9 +112,10 @@
                 </a>
               </li>
               {%- if section.settings.show_vendor_link -%}
+                {%- assign jf_partner_href = section.settings.vendor_link_url | default: pages['become-a-distributor'].url | default: '/pages/become-a-distributor' -%}
                 <li>
                   <a
-                    href="{{ section.settings.vendor_link_url | default: '#' }}"
+                    href="{{ jf_partner_href }}"
                     class="menu-drawer__menu-item list-menu__item link link--text focus-inset"
                   >
                     {{ section.settings.vendor_link_label | escape }}
