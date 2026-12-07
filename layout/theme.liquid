@@ -65,15 +65,20 @@
 
     {{ content_for_header }}
 
-    <!-- Meta Pixel Code -->
+    <!-- Meta Pixel Code (library loads after the page has loaded, for speed;
+         fbq calls made before that are queued and sent once it arrives) -->
     <script>
       !function(f,b,e,v,n,t,s)
       {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
       n.callMethod.apply(n,arguments):n.queue.push(arguments)};
       if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
+      n.queue=[];
+      function jfLoadPixel(){t=b.createElement(e);t.async=!0;
       t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      s.parentNode.insertBefore(t,s)}
+      function jfLater(){(f.requestIdleCallback||function(cb){setTimeout(cb,1)})(jfLoadPixel,{timeout:2000})}
+      if(b.readyState==='complete'){jfLater()}else{f.addEventListener('load',jfLater)}
+      }(window, document,'script',
       'https://connect.facebook.net/en_US/fbevents.js');
       fbq('init', '1661047799101140');
       fbq('track', 'PageView');
@@ -434,5 +439,6 @@
     {%- endif -%}
 
     {% render 'jadeed-free-shipping-nudge' %}
+
   </body>
 </html>
