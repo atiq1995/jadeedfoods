@@ -440,5 +440,18 @@
 
     {% render 'jadeed-free-shipping-nudge' %}
 
+    <script>
+      /* Performance: pause looping animations (bundles marquee, Purity banner,
+         lifestyle leaf) while they are off screen. */
+      (function () {
+        if (!('IntersectionObserver' in window)) return;
+        var els = document.querySelectorAll('.jf-home-bundles, .jf-purity, .jf-lifestyle');
+        if (!els.length) return;
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) { en.target.classList.toggle('jf-offscreen', !en.isIntersecting); });
+        }, { rootMargin: '100px 0px' });
+        els.forEach(function (el) { el.classList.add('jf-offscreen'); io.observe(el); });
+      })();
+    </script>
   </body>
 </html>

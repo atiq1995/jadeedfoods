@@ -775,59 +775,80 @@ cart-drawer .drawer__inner-empty {
   grid-template-columns: repeat(2, minmax(150px, auto));
 }
 
-/* Special Deals — yellow blink, bolder + bigger on peak */
+/* Bundles & Deals — yellow blink + grow on peak.
+   Performance: only transform + opacity are animated (GPU-composited). Animating
+   font-weight / colour / text-shadow re-laid-out and repainted the page every frame
+   on every page. The yellow glowing text is a copy (::after) that fades in/out. */
 @keyframes jf-nav-flash {
   0%,
-  100% {
-    color: var(--jf-cream) !important;
-    font-weight: 600;
-    transform: scale(1);
-    text-shadow: none;
-  }
-  50% {
-    color: #ffe14a !important;
-    font-weight: 800;
-    transform: scale(1.14);
-    text-shadow:
-      0 0 6px rgba(255, 215, 0, 0.95),
-      0 0 16px rgba(255, 200, 0, 0.75),
-      0 0 28px rgba(255, 180, 0, 0.45);
-  }
+  100% { transform: scale(1); }
+  50% { transform: scale(1.14); }
 }
-.jf-nav-bar .jf-nav-flash,
-.jf-nav-bar .jf-nav-flash span {
+@keyframes jf-nav-flash-glow {
+  0%,
+  100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+.jf-nav-bar .jf-nav-flash {
   display: inline-flex;
   align-items: center;
+}
+.jf-nav-bar .jf-nav-flash span {
+  position: relative;
+  display: inline-block;
+  font-weight: 700;
+  color: var(--jf-cream);
   transform-origin: center center;
   animation: jf-nav-flash 1.5s ease-in-out infinite;
-  will-change: color, transform, font-weight, text-shadow;
+  will-change: transform;
 }
+.jf-nav-bar .jf-nav-flash span::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: #ffe14a;
+  text-shadow:
+    0 0 6px rgba(255, 215, 0, 0.95),
+    0 0 16px rgba(255, 200, 0, 0.75);
+  opacity: 0;
+  animation: jf-nav-flash-glow 1.5s ease-in-out infinite;
+  will-change: opacity;
+  pointer-events: none;
+}
+/* Mobile menu version: same composited-only approach (gold copy fades in/out) */
 @keyframes jf-nav-flash-drawer {
   0%,
-  100% {
-    color: inherit;
-    font-weight: 600;
-    transform: scale(1);
-    text-shadow: none;
-  }
-  50% {
-    color: #c9a000;
-    font-weight: 800;
-    transform: scale(1.08);
-    text-shadow: 0 0 10px rgba(255, 200, 0, 0.35);
-  }
+  100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
 }
-.menu-drawer__menu-item.jf-nav-flash {
+.menu-drawer__menu-item.jf-nav-flash .jf-flash-text {
+  position: relative;
+  display: inline-block;
   transform-origin: left center;
   animation: jf-nav-flash-drawer 1.5s ease-in-out infinite;
+  will-change: transform;
+}
+.menu-drawer__menu-item.jf-nav-flash .jf-flash-text::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: #c9a000;
+  text-shadow: 0 0 10px rgba(255, 200, 0, 0.35);
+  opacity: 0;
+  animation: jf-nav-flash-glow 1.5s ease-in-out infinite;
+  will-change: opacity;
+  pointer-events: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .jf-nav-bar .jf-nav-flash,
   .jf-nav-bar .jf-nav-flash span,
-  .menu-drawer__menu-item.jf-nav-flash {
+  .menu-drawer__menu-item.jf-nav-flash .jf-flash-text {
     animation: none;
-    color: #ffe14a !important;
-    font-weight: 700;
+    color: #ffe14a;
+  }
+  .jf-nav-bar .jf-nav-flash span::after,
+  .menu-drawer__menu-item.jf-nav-flash .jf-flash-text::after {
+    animation: none;
+    opacity: 0;
   }
 }
 
@@ -7317,4 +7338,12 @@ html.jf-ship-nudge-open { overflow: hidden; }
   .jf-dist { padding: 36px 0 56px; }
   .jf-dist__grid { grid-template-columns: 1fr; padding: 18px; }
   .jf-dist__submit { width: 100%; min-width: 0; }
+}
+
+/* Performance: looping animations pause while their section is off screen (see layout/theme.liquid) */
+.jf-offscreen,
+.jf-offscreen *,
+.jf-offscreen *::before,
+.jf-offscreen *::after {
+  animation-play-state: paused !important;
 }
