@@ -30,11 +30,11 @@
         "b3": {
           "type": "bundle",
           "settings": {
-            "asset_file": "bundle-sela-savings-1.jpg",
+            "asset_file": "bundle-sela-savings-1-pinksalt.jpg",
             "title": "Sela Savings Bundle #1",
-            "description": "Sela Rice + Haldi powder + Lal mirch powder + Dhara mirch + Meetha soda + Darchini powder",
+            "description": "Sela Rice + Haldi powder + Lal mirch powder + Pink salt 800g + Meetha soda + Darchini powder",
             "compare_price": "3,290",
-            "sale_price": "2,980",
+            "sale_price": "2,945",
             "product_handle": "sela-savings-bundle-1",
             "variant_id": "46248740716613"
           }
