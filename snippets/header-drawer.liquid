@@ -27,7 +27,10 @@
                 assign jf_rice_href = collections['rice'].url | default: '/collections/rice'
                 assign jf_spices_href = collections['spices'].url | default: '/collections/spices'
                 assign jf_bundles_href = collections['bundles'].url | default: '/collections/bundles'
-                assign jf_towns = 'Bhakkar,Fatehpur,Karachi,Khanewal,Lahore,Mansehra,Mardan,Multan,Rahim Yar Khan,Rawat,Sahiwal,Sargodha,Shahkot,Sheikhupura' | split: ','
+                capture jf_offices_raw
+                  render 'jadeed-sale-offices'
+                endcapture
+                assign jf_offices = jf_offices_raw | strip | newline_to_br | split: '<br />'
               -%}
               <li>
                 <a href="{{ routes.root_url }}" class="menu-drawer__menu-item list-menu__item link link--text focus-inset">
@@ -94,11 +97,9 @@
                   <div class="menu-drawer__submenu has-submenu gradient motion-reduce" tabindex="-1">
                     <div class="menu-drawer__inner-submenu">
                       <ul class="menu-drawer__menu list-menu" role="list" tabindex="-1">
-                        {%- for town in jf_towns -%}
+                        {%- for office in jf_offices -%}
                           <li>
-                            <a href="{{ routes.all_products_collection_url }}?location={{ town | handleize }}" class="menu-drawer__menu-item link link--text list-menu__item focus-inset">
-                              {{ town }}
-                            </a>
+                            {%- render 'jadeed-office-link', office: office, link_class: 'menu-drawer__menu-item link link--text list-menu__item focus-inset' -%}
                           </li>
                         {%- endfor -%}
                       </ul>

@@ -1,0 +1,32 @@
+{%- comment -%}
+  Jadeed sales offices for the "Our Locations" menu (desktop dropdown + mobile drawer).
+  Source: client's Google My Map "Jadeed sale offices location"
+  https://www.google.com/maps/d/edit?mid=1f62bT38NikEAx90xJh2ujOW4d2k9acc (pulled 2026-12-09).
+  One office per line: City | latitude | longitude | pop-up title
+  Clicking a city opens the map pop-up in snippets/jadeed-office-map-modal.liquid.
+
+  Usage:
+    capture jf_offices_raw
+      render 'jadeed-sale-offices'
+    endcapture
+    assign jf_offices = jf_offices_raw | strip | newline_to_br | split: '<br />'
+{%- endcomment -%}
+Bhakkar|31.6102287|71.076104|Bhakkar Sales Office
+Faisalabad|31.4199141|73.1190783|Jadeed Feeds Industries (Pvt.) Ltd. – Faisalabad Office
+Fatehpur|31.1767261|71.2156721|Fatehpur Sales Office
+Gujranwala|32.177|74.1829804|Gujranwala Sales Office
+Hyderabad|25.4829006|68.3698777|Hyderabad Sales Office
+Jhang|31.2574866|72.3236446|Jhang Sales Office
+Lahore|31.4747471|74.2544585|Lahore Sales Office
+Mansehra|34.3115489|73.2083843|Mansehra Sales Office
+Multan|30.2054352|71.5165739|Multan Sales Office
+Quaidabad|32.3727826|71.8921811|Quaidabad Sales Office
+Quetta|30.1865529|67.0082915|Quetta Sales Office
+Rahim Yar Khan|28.4131059|70.3362398|Rahim Yar Khan Sales Office
+Rawalpindi|33.6328581|73.0744614|Rawalpindi Sales Office
+Sahiwal|30.6798821|73.0874013|Sahiwal Sales Office
+Sargodha|32.1087568|72.6542956|Sargodha Sales Office
+Sheikhupura|31.6936878|74.0119853|Sheikhupura Sales Office
+Sukkur|27.7072456|68.8408648|Sukkur Sales Office
+Talagang|32.9373593|72.418646|Talagang Sales Office
+Vehari|30.0361845|72.3763648|Vehari Sales Office

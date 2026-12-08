@@ -1,0 +1,69 @@
+{%- comment -%}
+  "Our Locations" pop-up: clicking a city link (a[data-jf-office], see jadeed-office-link)
+  shows that sales office pinned on Google Maps, with Open in Maps / Directions buttons.
+  The map iframe only loads when the pop-up opens. Rendered once from layout/theme.liquid.
+{%- endcomment -%}
+<div class="jf-office-modal" id="JfOfficeModal" hidden>
+  <span class="jf-office-modal__backdrop" data-jf-office-close></span>
+  <div class="jf-office-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="JfOfficeModalTitle">
+    <button type="button" class="jf-office-modal__close" data-jf-office-close aria-label="Close">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <p class="jf-office-modal__eyebrow">Our Locations</p>
+    <h2 class="jf-office-modal__title" id="JfOfficeModalTitle"></h2>
+    <div class="jf-office-modal__map">
+      <iframe class="jf-office-modal__iframe" title="Office location map" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+    <div class="jf-office-modal__actions">
+      <a class="jf-office-modal__btn jf-office-modal__btn--maps" target="_blank" rel="noopener">Open in Google Maps</a>
+      <a class="jf-office-modal__btn jf-office-modal__btn--dir" target="_blank" rel="noopener">Get directions</a>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    var modal = document.getElementById('JfOfficeModal');
+    if (!modal || window.jfOfficeModalBound) return;
+    window.jfOfficeModalBound = true;
+    var title = modal.querySelector('.jf-office-modal__title');
+    var frame = modal.querySelector('.jf-office-modal__iframe');
+    var maps = modal.querySelector('.jf-office-modal__btn--maps');
+    var dir = modal.querySelector('.jf-office-modal__btn--dir');
+    var lastFocus = null;
+
+    function open(link) {
+      var lat = link.getAttribute('data-lat');
+      var lng = link.getAttribute('data-lng');
+      var ll = lat + ',' + lng;
+      title.textContent = link.getAttribute('data-jf-office') || link.textContent.trim();
+      frame.src = 'https://www.google.com/maps?q=' + ll + '&hl=en&z=15&output=embed';
+      maps.href = 'https://www.google.com/maps/search/?api=1&query=' + ll;
+      dir.href = 'https://www.google.com/maps/dir/?api=1&destination=' + ll;
+      lastFocus = document.activeElement;
+      modal.hidden = false;
+      document.documentElement.classList.add('jf-office-modal-open');
+      modal.querySelector('.jf-office-modal__close').focus();
+    }
+    function close() {
+      if (modal.hidden) return;
+      modal.hidden = true;
+      frame.removeAttribute('src');
+      document.documentElement.classList.remove('jf-office-modal-open');
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest && e.target.closest('a[data-jf-office]');
+      if (link) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+        e.preventDefault();
+        open(link);
+        return;
+      }
+      if (e.target.closest && e.target.closest('[data-jf-office-close]')) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
+  })();
+</script>

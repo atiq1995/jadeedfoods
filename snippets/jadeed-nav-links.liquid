@@ -8,7 +8,10 @@
   assign jf_rice_href = collections['rice'].url | default: '/collections/rice'
   assign jf_spices_href = collections['spices'].url | default: '/collections/spices'
   assign jf_bundles_href = collections['bundles'].url | default: '/collections/bundles'
-  assign jf_towns = 'Bhakkar,Fatehpur,Karachi,Khanewal,Lahore,Mansehra,Mardan,Multan,Rahim Yar Khan,Rawat,Sahiwal,Sargodha,Shahkot,Sheikhupura' | split: ','
+  capture jf_offices_raw
+    render 'jadeed-sale-offices'
+  endcapture
+  assign jf_offices = jf_offices_raw | strip | newline_to_br | split: '<br />'
 -%}
 
 <li>
@@ -72,8 +75,8 @@
 </li>
 
 {%- comment -%}
-  Our Locations (client change #3): each town opens the product catalogue.
-  ?location= keeps the chosen town in the URL for analytics / future per-town catalogues.
+  Our Locations: each city opens its sales office on a map pop-up
+  (offices: snippets/jadeed-sale-offices.liquid, pop-up: snippets/jadeed-office-map-modal.liquid).
 {%- endcomment -%}
 <li class="jf-nav-item jf-nav-item--dropdown">
   <a
@@ -84,14 +87,9 @@
     <span>Our Locations</span>
   </a>
   <ul id="HeaderMenu-MenuList-OurLocations" class="jf-nav-dropdown jf-nav-dropdown--locations" role="list">
-    {%- for town in jf_towns -%}
+    {%- for office in jf_offices -%}
       <li>
-        <a
-          href="{{ routes.all_products_collection_url }}?location={{ town | handleize }}"
-          class="header__menu-item list-menu__item link link--text focus-inset"
-        >
-          {{ town }}
-        </a>
+        {%- render 'jadeed-office-link', office: office, link_class: 'header__menu-item list-menu__item link link--text focus-inset' -%}
       </li>
     {%- endfor -%}
   </ul>
