@@ -3,6 +3,7 @@
 <section id="bundle-offers" class="jf-bundle-offers" data-section-id="{{ section.id }}">
   <div class="jf-bundle-offers__inner page-width">
     <h1 class="jf-bundle-offers__heading">{{ section.settings.heading }}</h1>
+    {% render 'jadeed-mobile-view-toggle' %}
 
     <div class="jf-bundle-offers__grid">
       {% for block in section.blocks %}

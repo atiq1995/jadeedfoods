@@ -1,10 +1,10 @@
 {% liquid
   assign map_url = section.settings.map_url
   if map_url == blank
-    assign map_url = 'https://maps.google.com/?q=53-C,+Satellite+Town,+Chandni+Chowk,+Murree+Road,+Rawalpindi,+Pakistan'
+    assign map_url = 'https://www.google.com/maps/search/?api=1&query=Jadeed+Group+of+Companies+Rawalpindi'
   endif
 
-  assign map_query = section.settings.map_query | default: '53-C, Satellite Town, Chandni Chowk, Murree Road, Rawalpindi, Pakistan'
+  assign map_query = section.settings.map_query | default: 'Jadeed Group of Companies, 53-C Satellite Town, Chandni Chowk, Murree Road, Rawalpindi'
   assign lat = section.settings.latitude | default: '33.6261'
   assign lng = section.settings.longitude | default: '73.0715'
   assign zoom = section.settings.zoom | default: 15
@@ -16,7 +16,8 @@
   {% if provider == 'osm' %}
     {% capture embed_url %}https://www.openstreetmap.org/export/embed.html?bbox={{ lng | minus: 0.04 }}%2C{{ lat | minus: 0.03 }}%2C{{ lng | plus: 0.04 }}%2C{{ lat | plus: 0.03 }}&layer=mapnik&marker={{ lat }}%2C{{ lng }}{% endcapture %}
   {% else %}
-    {% capture embed_url %}https://www.google.com/maps?q={{ lat }},{{ lng }}&hl=en&z={{ zoom }}&output=embed{% endcapture %}
+    {%- comment -%} Search by name so Google pins the business listing (lat/lng alone shows no pin). {%- endcomment -%}
+    {% capture embed_url %}https://www.google.com/maps?q={{ map_query | url_encode }}&hl=en&z={{ zoom }}&output=embed{% endcapture %}
   {% endif %}
 {% endif %}
 

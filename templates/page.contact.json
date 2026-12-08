@@ -13,12 +13,12 @@
       "settings": {
         "heading": "Find a Jadeed verified location near you",
         "map_provider": "google",
-        "map_query": "53-C, Satellite Town, Chandni Chowk, Murree Road, Rawalpindi, Pakistan",
+        "map_query": "Jadeed Group of Companies, 53-C Satellite Town, Chandni Chowk, Murree Road, Rawalpindi",
         "latitude": "33.6261",
         "longitude": "73.0715",
-        "zoom": 15,
+        "zoom": 16,
         "button_label": "Open in maps",
-        "map_url": "https://maps.google.com/?q=53-C,+Satellite+Town,+Chandni+Chowk,+Murree+Road,+Rawalpindi,+Pakistan"
+        "map_url": "https://www.google.com/maps/search/?api=1&query=Jadeed+Group+of+Companies+Rawalpindi"
       }
     },
     "form": {

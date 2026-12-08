@@ -7347,3 +7347,289 @@ html.jf-ship-nudge-open { overflow: hidden; }
 .jf-offscreen *::after {
   animation-play-state: paused !important;
 }
+
+/* ==========================================================================
+   Mobile pass (2026-12-09): banners, search, drawer, category thumbs,
+   2-per-row product + bundle view. Phones only; desktop is untouched.
+   ========================================================================== */
+.jf-card__mthumb,
+.jf-mview {
+  display: none;
+}
+
+/* Header search: wide, centred pill */
+@media screen and (max-width: 989px) {
+  .header .header__search {
+    display: flex !important;
+    justify-content: center;
+    justify-self: stretch !important;
+    width: 100%;
+  }
+  .header .header__search > details {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .header__search .header__icon--search,
+  .header__search summary.header__icon {
+    width: 100% !important;
+    min-height: 48px;
+    padding: 0 18px !important;
+    gap: 10px;
+    justify-content: flex-start;
+    border: 1.5px solid rgba(37, 58, 120, 0.3);
+    box-shadow: 0 2px 10px rgba(37, 58, 120, 0.08);
+  }
+  .header__search summary.header__icon .svg-wrapper,
+  .header__search summary.header__icon .icon {
+    width: 20px;
+    height: 20px;
+    color: var(--jf-navy);
+  }
+  .header__search summary.header__icon::after {
+    content: "Search rice, spices, oil...";
+    font-size: 15px;
+    color: #6b6b6b;
+  }
+}
+
+/* Drawer menu: Jadeed red with white text, like the desktop nav bar */
+@media screen and (max-width: 989px) {
+  .menu-drawer,
+  .menu-drawer .menu-drawer__submenu,
+  .menu-drawer .menu-drawer__inner-submenu,
+  .menu-drawer .menu-drawer__navigation-container {
+    background: var(--jf-red) !important;
+    background-image: none !important;
+  }
+  .menu-drawer .menu-drawer__menu-item,
+  .menu-drawer .menu-drawer__close-button,
+  .menu-drawer .menu-drawer__account,
+  .menu-drawer .list-social__link,
+  .menu-drawer .menu-drawer__utility-links a,
+  .menu-drawer .menu-drawer__utility-links .icon,
+  .menu-drawer .menu-drawer__menu-item .icon {
+    color: #ffffff !important;
+  }
+  .menu-drawer .menu-drawer__menu-item:hover,
+  .menu-drawer .menu-drawer__menu-item:focus,
+  .menu-drawer .menu-drawer__menu-item--active {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.12) !important;
+  }
+  .menu-drawer .menu-drawer__utility-links {
+    background: rgba(0, 0, 0, 0.14) !important;
+  }
+  .menu-drawer .menu-drawer__menu-item.jf-nav-flash .jf-flash-text {
+    color: #ffffff;
+  }
+  .menu-drawer .menu-drawer__menu-item.jf-nav-flash .jf-flash-text::after {
+    color: #ffe14a;
+    text-shadow: 0 0 6px rgba(255, 215, 0, 0.9), 0 0 14px rgba(255, 200, 0, 0.6);
+  }
+}
+
+@media (max-width: 749px) {
+  /* Banners: keep each picture's own shape so nothing is cut off */
+  .jf-hero.jf-hero--web-banner {
+    aspect-ratio: 3458 / 1553;
+    min-height: 0;
+    padding: 0;
+  }
+  .jf-hero--web-banner .jf-hero__media {
+    object-position: center center;
+  }
+  .jf-hero--web-banner .jf-hero__scroll {
+    display: none;
+  }
+  .jf-collection-hero.jf-collection-hero--web-banner {
+    aspect-ratio: 3458 / 1553;
+    min-height: 0;
+    background-size: cover;
+    background-position: center center;
+  }
+  .jf-page-hero-image.jf-page-hero-image--photo {
+    aspect-ratio: var(--jf-hero-ratio, 1600 / 718);
+    min-height: 0;
+    background-size: cover;
+    background-position: center center;
+  }
+
+  /* Shop by Category: three small thumbnails with readable names */
+  #shop-by-category .jf-container {
+    width: calc(100% - 32px);
+  }
+  #shop-by-category .jf-category-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px 12px !important;
+    max-width: none !important;
+  }
+  #shop-by-category .jf-card--category {
+    aspect-ratio: auto;
+    padding: 0;
+    gap: 10px;
+    justify-content: flex-start;
+    align-items: stretch;
+    background-image: none !important;
+    background-color: transparent !important;
+    border-radius: 0;
+    overflow: visible;
+  }
+  #shop-by-category .jf-card--category::before {
+    display: none;
+  }
+  #shop-by-category .jf-card__mthumb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 16px;
+    background-color: var(--jf-maroon, #821d21);
+    background-size: cover;
+    background-position: center center;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+  }
+  #shop-by-category .jf-card--category .jf-card__body {
+    justify-content: center;
+    text-align: center;
+  }
+  #shop-by-category .jf-card--category .jf-card__title {
+    font-size: 14px;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    white-space: normal;
+    text-align: center;
+  }
+  #shop-by-category .jf-card--category .jf-card__text,
+  #shop-by-category .jf-card--category .jf-arrow-btn {
+    display: none;
+  }
+
+  /* View switch (Grid = 2 per row, default; Large = 1 per row) */
+  .jf-mview {
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+    width: fit-content;
+    margin: 0 16px 14px auto;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(37, 58, 120, 0.08);
+  }
+  .jf-mview__btn {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--jf-navy);
+    font-family: var(--jf-font-heading);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .jf-mview__btn svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+  }
+  html:not([data-jf-mview="1"]) .jf-mview__btn[data-jf-mview="2"],
+  html[data-jf-mview="1"] .jf-mview__btn[data-jf-mview="1"] {
+    background: var(--jf-navy);
+    color: #ffffff;
+  }
+  .jf-bundle-offers .jf-mview {
+    margin: 0 auto 18px;
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .jf-bundle-offers .jf-mview__btn {
+    color: #ffffff;
+  }
+  html:not([data-jf-mview="1"]) .jf-bundle-offers .jf-mview__btn[data-jf-mview="2"],
+  html[data-jf-mview="1"] .jf-bundle-offers .jf-mview__btn[data-jf-mview="1"] {
+    background: #ffffff;
+    color: var(--jf-navy);
+  }
+
+  /* Product catalog: 2 per row */
+  html:not([data-jf-mview="1"]) main[data-template="collection"] .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 10px !important;
+    row-gap: 14px !important;
+    max-width: none !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+  html:not([data-jf-mview="1"]) main[data-template="collection"] .product-grid > .grid__item {
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0;
+  }
+  html:not([data-jf-mview="1"]) main[data-template="collection"] .card--standard > .card__content .card__information {
+    gap: 4px;
+    padding: 8px 10px 6px !important;
+  }
+  html:not([data-jf-mview="1"]) main[data-template="collection"] .card__heading a {
+    font-size: 13px !important;
+  }
+  html:not([data-jf-mview="1"]) main[data-template="collection"] .price,
+  html:not([data-jf-mview="1"]) main[data-template="collection"] .price .price-item {
+    font-size: 13px !important;
+  }
+  html:not([data-jf-mview="1"]) main[data-template="collection"] .price--on-sale .price__sale {
+    gap: 2px 6px;
+  }
+  html:not([data-jf-mview="1"]) main[data-template="collection"] .quick-add {
+    padding: 0 10px 10px;
+  }
+  html:not([data-jf-mview="1"]) main[data-template="collection"] .quick-add__submit,
+  html:not([data-jf-mview="1"]) main[data-template="collection"] a.quick-add__submit,
+  html:not([data-jf-mview="1"]) main[data-template="collection"] .card .button {
+    min-height: 36px;
+    padding: 0 8px !important;
+    font-size: 13px;
+  }
+
+  /* Bundles page: 2 per row */
+  html:not([data-jf-mview="1"]) .jf-bundle-offers__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+    row-gap: 24px;
+  }
+  html:not([data-jf-mview="1"]) .jf-bundle-card {
+    max-width: none;
+    gap: 8px;
+  }
+  html:not([data-jf-mview="1"]) .jf-bundle-card__media {
+    border-radius: 12px;
+  }
+  html:not([data-jf-mview="1"]) .jf-bundle-card .jf-bundle-card__cta {
+    height: 36px !important;
+    min-height: 36px !important;
+    max-height: 36px !important;
+    padding: 0 8px !important;
+    border-radius: 10px !important;
+    font-size: 15px !important;
+  }
+  html:not([data-jf-mview="1"]) .jf-bundle-card__desc {
+    font-size: 11.5px;
+    line-height: 1.4;
+  }
+  html:not([data-jf-mview="1"]) .jf-bundle-card__prices {
+    gap: 8px;
+    font-size: 16px;
+    min-height: 0;
+  }
+}
+
+/* Related products slider: make it the containing block so the hidden
+   screen-reader labels in off-screen cards can't widen the page on phones */
+.jf-pdp-related__track {
+  position: relative;
+}

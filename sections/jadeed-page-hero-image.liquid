@@ -8,12 +8,23 @@
     endcapture
     assign hero_image = hero_image | strip
   endif
+
+  # Natural width/height ratio of the banner, so phones show the whole picture (no crop).
+  assign hero_ratio = '1600 / 718'
+  if section.settings.image != blank
+    assign hero_ratio = section.settings.image.aspect_ratio
+  elsif section.settings.asset_key == 'about_hero'
+    assign hero_ratio = '1920 / 732'
+  elsif section.settings.asset_key == 'contact_hero'
+    # Trims only the blurred side edges so the baked-in text box stays large enough to read.
+    assign hero_ratio = '1600 / 865'
+  endif
 %}
 
 <section
   class="jf-page-hero-image{% if section.settings.overlay %} jf-page-hero-image--overlay{% endif %}{% if section.settings.title == blank and section.settings.subtitle == blank %} jf-page-hero-image--photo{% endif %}"
   {% if hero_image != blank %}
-    style="background-image:url('{{ hero_image }}');"
+    style="background-image:url('{{ hero_image }}'); --jf-hero-ratio: {{ hero_ratio }};"
   {% endif %}
 >
   {% if section.settings.title != blank or section.settings.subtitle != blank %}

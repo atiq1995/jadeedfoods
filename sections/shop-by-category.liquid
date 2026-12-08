@@ -46,6 +46,8 @@
           aria-label="{{ card_title | escape }}"
           {{ block.shopify_attributes }}
         >
+          {%- comment -%} Mobile only: square thumbnail with the name underneath (see jadeed.css "Mobile pass") {%- endcomment -%}
+          <span class="jf-card__mthumb" aria-hidden="true"{% if card_bg_url != blank %} style="background-image:url('{{ card_bg_url }}');"{% endif %}></span>
           <div class="jf-card__body">
             <span class="jf-card__title">{{ card_title }}</span>
             {% if card_desc != blank %}

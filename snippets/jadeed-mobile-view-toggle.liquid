@@ -1,0 +1,35 @@
+{%- comment -%}
+  Mobile-only view switch for product and bundle grids.
+  "Grid" (2 tiles per row) is the default on phones; "Large" is the original 1-per-row view.
+  The choice lives on <html data-jf-mview> and in localStorage, so it survives filter/sort
+  re-renders and page changes. Styling: jadeed.css "Mobile pass".
+{%- endcomment -%}
+<div class="jf-mview" role="group" aria-label="Product view">
+  <button type="button" class="jf-mview__btn" data-jf-mview="2" aria-label="Show 2 per row">
+    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="1" y="1" width="6" height="6" rx="1.2"/><rect x="9" y="1" width="6" height="6" rx="1.2"/><rect x="1" y="9" width="6" height="6" rx="1.2"/><rect x="9" y="9" width="6" height="6" rx="1.2"/></svg>
+    <span>Grid</span>
+  </button>
+  <button type="button" class="jf-mview__btn" data-jf-mview="1" aria-label="Show 1 per row">
+    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2" y="1" width="12" height="14" rx="1.6"/></svg>
+    <span>Large</span>
+  </button>
+</div>
+<script>
+  (function () {
+    var root = document.documentElement;
+    if (!root.hasAttribute('data-jf-mview')) {
+      var saved = null;
+      try { saved = localStorage.getItem('jf-mobile-view'); } catch (e) {}
+      root.setAttribute('data-jf-mview', saved === '1' ? '1' : '2');
+    }
+    if (window.jfMviewBound) return;
+    window.jfMviewBound = true;
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest && e.target.closest('.jf-mview__btn');
+      if (!btn) return;
+      var v = btn.getAttribute('data-jf-mview') === '1' ? '1' : '2';
+      root.setAttribute('data-jf-mview', v);
+      try { localStorage.setItem('jf-mobile-view', v); } catch (err) {}
+    });
+  })();
+</script>
