@@ -2,6 +2,9 @@
   Free-delivery nudge: when a shopper clicks Checkout (cart drawer or cart page)
   with a cart under the free-delivery threshold, show a popup suggesting they add
   more. "Continue to checkout" goes straight on. Buy Now buttons skip this.
+  The product page's "Buy it now" (Shopify payment button) gets the same popup,
+  based on that product's price x quantity; "Add more products" then puts the
+  item in the cart first so it isn't lost.
   Threshold and fee mirror the shipping rates in Shopify (Settings → Shipping).
 {%- endcomment -%}
 {%- liquid
@@ -63,14 +66,39 @@
       document.documentElement.classList.add('jf-ship-nudge-open');
       nudge.querySelector('.jf-ship-nudge__btn--primary').focus();
     }
+    // Set while the popup was opened from a product page "Buy it now" button.
+    var buyNow = null;
+
     function close() {
+      buyNow = null;
       nudge.hidden = true;
       document.documentElement.classList.remove('jf-ship-nudge-open');
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
 
     nudge.addEventListener('click', function (e) {
-      if (e.target.closest('[data-nudge-close]')) close();
+      if (e.target.closest('[data-nudge-close]')) return close();
+      if (!buyNow) return;
+      var ctx = buyNow;
+      if (e.target.closest('[data-nudge-continue]')) {
+        // Carry on with Shopify's own Buy it now checkout.
+        e.preventDefault();
+        close();
+        proceed(ctx.btn);
+      } else if (e.target.closest('.jf-ship-nudge__btn--primary')) {
+        // Keep the product: add it to the cart, then go shopping.
+        e.preventDefault();
+        var href = e.target.closest('a').href;
+        fetch('{{ routes.cart_add_url }}.js', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ items: [{ id: ctx.id, quantity: ctx.qty }] })
+        }).then(
+          function () { window.location.href = href; },
+          function () { window.location.href = href; }
+        );
+      }
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !nudge.hidden) close();
@@ -89,6 +117,41 @@
           .then(function (cart) {
             if (cart.item_count > 0 && cart.total_price < threshold) {
               open(cart.total_price);
+            } else {
+              proceed(btn);
+            }
+          })
+          .catch(function () { proceed(btn); });
+      },
+      true
+    );
+
+    // Product page "Buy it now": checks out just this product, so compare its own total.
+    document.addEventListener(
+      'click',
+      function (e) {
+        var wrap = e.target.closest('.shopify-payment-button');
+        if (!wrap) return;
+        var btn = wrap.querySelector('button.shopify-payment-button__button') || e.target.closest('button');
+        if (!btn || btn.disabled || btn.dataset.nudgeChecked === '1') return;
+        var form = wrap.closest('form');
+        var idInput = form && form.querySelector('[name="id"]');
+        var path = window.location.pathname.replace(/\/$/, '');
+        if (!idInput || path.indexOf('/products/') === -1) return;
+        e.preventDefault();
+        e.stopPropagation();
+        var formId = form.getAttribute('id');
+        var qtyInput = form.querySelector('[name="quantity"]') || (formId && document.querySelector('input[name="quantity"][form="' + formId + '"]'));
+        var qty = Math.max(1, parseInt(qtyInput && qtyInput.value, 10) || 1);
+        var variantId = parseInt(idInput.value, 10);
+        fetch(path + '.js', { credentials: 'same-origin' })
+          .then(function (r) { return r.json(); })
+          .then(function (product) {
+            var v = (product.variants || []).filter(function (x) { return x.id === variantId; })[0];
+            var total = v ? v.price * qty : 0;
+            if (v && total > 0 && total < threshold) {
+              open(total);
+              buyNow = { btn: btn, id: variantId, qty: qty };
             } else {
               proceed(btn);
             }
