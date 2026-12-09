@@ -15,7 +15,7 @@
         "cat_rice": {
           "type": "category",
           "settings": {
-            "title": "RANGE OF RICE",
+            "title": "JADEED RICE",
             "description": "",
             "link": "/collections/rice"
           }
@@ -23,7 +23,7 @@
         "cat_spices": {
           "type": "category",
           "settings": {
-            "title": "RANGE OF SPICE",
+            "title": "JADEED SPICE",
             "description": "",
             "link": "/collections/spices"
           }
@@ -31,7 +31,7 @@
         "cat_oil": {
           "type": "category",
           "settings": {
-            "title": "RANGE OF OIL",
+            "title": "JADEED OIL",
             "description": "",
             "link": "/collections/oil"
           }

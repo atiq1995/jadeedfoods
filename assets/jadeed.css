@@ -7778,3 +7778,33 @@ html.jf-office-modal-open {
   text-align: center;
   opacity: 0.75;
 }
+
+/* Mobile/tablet free-delivery strip under the header (client request 2026-12-09) */
+.jf-mobile-delivery {
+  background: linear-gradient(90deg, var(--jf-red) 0%, #6a2c4f 38%, var(--jf-navy) 78%, var(--jf-navy-dark, #1d2f63) 100%);
+  color: var(--jf-cream);
+  padding: 7px 16px;
+  display: flex;
+  justify-content: center;
+}
+.jf-mobile-delivery .jf-delivery-badge--live {
+  gap: 14px;
+  min-width: 0;
+}
+.jf-mobile-delivery .jf-delivery-badge--live .jf-delivery-badge__truck {
+  width: 46px !important;
+  height: 28px !important;
+  max-height: 28px;
+}
+.jf-mobile-delivery .jf-delivery-badge--live .jf-delivery-badge__label {
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+.jf-mobile-delivery .jf-delivery-badge--live .jf-delivery-badge__value {
+  font-size: 17px;
+}
+@media (max-width: 359px) {
+  .jf-mobile-delivery .jf-delivery-badge--live { gap: 10px; }
+  .jf-mobile-delivery .jf-delivery-badge--live .jf-delivery-badge__truck { width: 38px !important; height: 23px !important; }
+  .jf-mobile-delivery .jf-delivery-badge--live .jf-delivery-badge__value { font-size: 15px; }
+}
