@@ -20,7 +20,7 @@
         },
         "quick_terms": {
           "type": "quick_link",
-          "settings": { "label": "Terms & Conditions", "url": "/pages/terms-and-conditions" }
+          "settings": { "label": "Terms & Conditions", "url": "/pages/terms-conditions" }
         },
         "quick_faqs": {
           "type": "quick_link",

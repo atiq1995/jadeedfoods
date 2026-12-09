@@ -8,6 +8,8 @@
         {{ page.content }}
       {% elsif page.handle == 'privacy-policy' or page.handle == 'privacy' %}
         {% render 'jadeed-privacy-default' %}
+      {% elsif page.handle == 'terms-conditions' or page.handle == 'terms-and-conditions' or page.handle == 'terms' %}
+        {% render 'jadeed-terms-default' %}
       {% else %}
         {{ page.content }}
       {% endif %}
