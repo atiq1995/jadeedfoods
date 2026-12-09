@@ -368,6 +368,9 @@
     {% section 'announcement-bar' %}
     {% section 'header' %}
     {%- comment -%} Mobile/tablet only: free-delivery strip under the header (desktop shows it in the red nav bar). Outside the sticky header so it scrolls away. {%- endcomment -%}
+    <div class="jf-city-bar large-up-hide">
+      {% render 'jadeed-city-chip', chip_class: 'jf-city-chip--bar' %}
+    </div>
     <div class="jf-mobile-delivery large-up-hide">
       {% render 'jadeed-delivery-badge' %}
     </div>
@@ -442,6 +445,7 @@
       <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
 
+    {% render 'jadeed-city-picker' %}
     {% render 'jadeed-free-shipping-nudge' %}
     {% render 'jadeed-office-map-modal' %}
 

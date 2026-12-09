@@ -1,0 +1,159 @@
+{%- comment -%}
+  "Select your city" pop-up.
+  - Opens on the first visit until a city is picked (cannot be skipped).
+  - Any [data-jf-city-open] button (the "Deliver to" chips) opens it again to change city;
+    then it can be closed with ✕, Esc or a click outside.
+  - The city is kept in localStorage ('jf-city'), shown in every [data-jf-city-name],
+    saved on the cart as the "Delivery city" attribute (visible on the order in Admin)
+    and pre-filled at checkout via window.JadeedCity.checkoutUrl()
+    (used by jadeed-free-shipping-nudge for every checkout button).
+  - Shopify does not allow the checkout City field to be locked, so the
+    customer can still edit it there.
+  City list: snippets/jadeed-delivery-cities.liquid
+{%- endcomment -%}
+{%- capture jf_cities_raw -%}{%- render 'jadeed-delivery-cities' -%}{%- endcapture -%}
+{%- assign jf_cities = jf_cities_raw | strip | newline_to_br | split: '<br />' -%}
+<div id="JfCityModal" class="jf-city-modal" role="dialog" aria-modal="true" aria-labelledby="JfCityModalTitle" hidden>
+  <span class="jf-city-modal__backdrop" data-jf-city-dismiss></span>
+  <div class="jf-city-modal__panel" tabindex="-1">
+    <button type="button" class="jf-city-modal__close" aria-label="Close" data-jf-city-dismiss>&times;</button>
+    <div class="jf-city-modal__head">
+      <svg class="jf-city-modal__pin" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" focusable="false">
+        <path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/>
+      </svg>
+      <h2 id="JfCityModalTitle" class="jf-city-modal__title">Select your city</h2>
+      <p class="jf-city-modal__text">Choose the city you want your order delivered to.</p>
+    </div>
+    <label class="jf-city-modal__search">
+      <span class="visually-hidden">Search city</span>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="search" placeholder="Search city..." autocomplete="off" data-jf-city-search>
+    </label>
+    <ul class="jf-city-modal__list" role="list">
+      {%- for jf_city in jf_cities -%}
+        {%- assign jf_city_name = jf_city | strip -%}
+        {%- if jf_city_name != blank -%}
+          <li>
+            <button type="button" class="jf-city-modal__city" data-jf-city="{{ jf_city_name | escape }}" aria-pressed="false">
+              {{- jf_city_name | escape -}}
+            </button>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+    <p class="jf-city-modal__empty" data-jf-city-empty hidden>No city found.</p>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var KEY = 'jf-city';
+    var ROOT = {{ routes.root_url | json }};
+    var modal = document.getElementById('JfCityModal');
+    if (!modal) return;
+    var buttons = Array.prototype.slice.call(modal.querySelectorAll('[data-jf-city]'));
+    var cities = buttons.map(function (b) { return b.getAttribute('data-jf-city'); });
+    var search = modal.querySelector('[data-jf-city-search]');
+    var empty = modal.querySelector('[data-jf-city-empty]');
+    var required = false;
+    var lastFocus = null;
+
+    function get() {
+      var c = null;
+      try { c = localStorage.getItem(KEY); } catch (e) {}
+      return c && cities.indexOf(c) !== -1 ? c : null;
+    }
+
+    function paint() {
+      var c = get();
+      document.querySelectorAll('[data-jf-city-name]').forEach(function (el) {
+        el.textContent = c || 'Select city';
+      });
+      buttons.forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-jf-city') === c ? 'true' : 'false');
+      });
+      document.documentElement.toggleAttribute('data-jf-city', !!c);
+    }
+
+    // Store the city on the cart so it shows on the order in Shopify Admin.
+    function saveToCart(c) {
+      if (!c) return Promise.resolve();
+      return fetch(ROOT + 'cart/update.js', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ attributes: { 'Delivery city': c } })
+      }).catch(function () {});
+    }
+
+    function filter() {
+      var q = (search.value || '').trim().toLowerCase();
+      var shown = 0;
+      buttons.forEach(function (b) {
+        var hit = !q || b.getAttribute('data-jf-city').toLowerCase().indexOf(q) !== -1;
+        b.parentNode.hidden = !hit;
+        if (hit) shown++;
+      });
+      empty.hidden = shown !== 0;
+    }
+
+    function open(isRequired) {
+      required = !!isRequired;
+      lastFocus = document.activeElement;
+      modal.classList.toggle('is-required', required);
+      search.value = '';
+      filter();
+      paint();
+      modal.hidden = false;
+      document.documentElement.classList.add('jf-city-open');
+      modal.querySelector('.jf-city-modal__panel').focus({ preventScroll: true });
+    }
+
+    function close() {
+      if (required && !get()) return;
+      modal.hidden = true;
+      document.documentElement.classList.remove('jf-city-open');
+      if (lastFocus && lastFocus.focus && lastFocus !== document.body) lastFocus.focus({ preventScroll: true });
+    }
+
+    modal.addEventListener('click', function (e) {
+      var pick = e.target.closest('[data-jf-city]');
+      if (pick) {
+        var c = pick.getAttribute('data-jf-city');
+        try { localStorage.setItem(KEY, c); } catch (err) {}
+        paint();
+        saveToCart(c);
+        required = false;
+        close();
+        return;
+      }
+      if (e.target.closest('[data-jf-city-dismiss]')) close();
+    });
+    search.addEventListener('input', filter);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !modal.hidden) close();
+    });
+    document.addEventListener('click', function (e) {
+      var opener = e.target.closest('[data-jf-city-open]');
+      if (!opener) return;
+      e.preventDefault();
+      open(false);
+    });
+
+    window.JadeedCity = {
+      get: get,
+      open: open,
+      // Checkout URL with the chosen city pre-filled (customer can still edit it there).
+      checkoutUrl: function () {
+        var c = get();
+        return ROOT + 'checkout' + (c ? '?checkout%5Bshipping_address%5D%5Bcity%5D=' + encodeURIComponent(c) : '');
+      },
+      // Re-save the city on the cart (a new cart loses it), then resolve.
+      beforeCheckout: function () { return saveToCart(get()); }
+    };
+
+    paint();
+    var inEditor = window.Shopify && window.Shopify.designMode;
+    if (!get() && !inEditor) open(true);
+  })();
+</script>

@@ -6,6 +6,10 @@
   based on that product's price x quantity; "Add more products" then puts the
   item in the cart first so it isn't lost.
   Threshold and fee mirror the shipping rates in Shopify (Settings → Shipping).
+  City pre-fill: when a city is chosen in the city pop-up (jadeed-city-picker),
+  every checkout goes to /checkout with that city filled in. "Buy it now" then
+  adds the item to the cart first (Shopify's own Buy it now can't carry the city),
+  so the free-delivery check uses the whole cart.
 {%- endcomment -%}
 {%- liquid
   assign jf_free_threshold = 2500
@@ -78,7 +82,14 @@
 
     nudge.addEventListener('click', function (e) {
       if (e.target.closest('[data-nudge-close]')) return close();
-      if (!buyNow) return;
+      if (!buyNow) {
+        if (e.target.closest('[data-nudge-continue]') && hasCity()) {
+          e.preventDefault();
+          close();
+          goCheckout(null);
+        }
+        return;
+      }
       var ctx = buyNow;
       if (e.target.closest('[data-nudge-continue]')) {
         // Carry on with Shopify's own Buy it now checkout.
@@ -118,10 +129,10 @@
             if (cart.item_count > 0 && cart.total_price < threshold) {
               open(cart.total_price);
             } else {
-              proceed(btn);
+              goCheckout(btn);
             }
           })
-          .catch(function () { proceed(btn); });
+          .catch(function () { goCheckout(btn); });
       },
       true
     );
@@ -144,6 +155,28 @@
         var qtyInput = form.querySelector('[name="quantity"]') || (formId && document.querySelector('input[name="quantity"][form="' + formId + '"]'));
         var qty = Math.max(1, parseInt(qtyInput && qtyInput.value, 10) || 1);
         var variantId = parseInt(idInput.value, 10);
+        if (hasCity()) {
+          // Put the item in the cart, then check out the cart with the city filled in.
+          btn.setAttribute('aria-busy', 'true');
+          fetch('{{ routes.cart_add_url }}.js', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ items: [{ id: variantId, quantity: qty }] })
+          })
+            .then(function () { return fetch('{{ routes.cart_url }}.js', { credentials: 'same-origin' }); })
+            .then(function (r) { return r.json(); })
+            .then(function (cart) {
+              btn.removeAttribute('aria-busy');
+              if (cart.item_count > 0 && cart.total_price < threshold) {
+                open(cart.total_price);
+              } else {
+                goCheckout(null);
+              }
+            })
+            .catch(function () { btn.removeAttribute('aria-busy'); goCheckout(null); });
+          return;
+        }
         fetch(path + '.js', { credentials: 'same-origin' })
           .then(function (r) { return r.json(); })
           .then(function (product) {
@@ -160,6 +193,26 @@
       },
       true
     );
+
+    function hasCity() {
+      return !!(window.JadeedCity && window.JadeedCity.get());
+    }
+
+    // Go to checkout: with the chosen city pre-filled when there is one,
+    // otherwise the normal way (submit the cart form / Shopify's button).
+    function goCheckout(btn) {
+      if (hasCity()) {
+        var url = window.JadeedCity.checkoutUrl();
+        window.JadeedCity.beforeCheckout().then(
+          function () { window.location.href = url; },
+          function () { window.location.href = url; }
+        );
+      } else if (btn) {
+        proceed(btn);
+      } else {
+        window.location.href = '{{ routes.root_url }}checkout';
+      }
+    }
 
     function proceed(btn) {
       btn.dataset.nudgeChecked = '1';

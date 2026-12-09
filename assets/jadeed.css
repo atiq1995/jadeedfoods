@@ -7808,3 +7808,190 @@ html.jf-office-modal-open {
   .jf-mobile-delivery .jf-delivery-badge--live .jf-delivery-badge__truck { width: 38px !important; height: 23px !important; }
   .jf-mobile-delivery .jf-delivery-badge--live .jf-delivery-badge__value { font-size: 15px; }
 }
+
+/* ==========================================================================
+   City picker (2026-12-09): "Deliver to" chip + "Select your city" pop-up.
+   The chosen city is pre-filled at checkout (snippets/jadeed-city-picker).
+   ========================================================================== */
+.jf-city-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+  color: var(--jf-navy);
+  font-family: var(--jf-font-ui);
+  cursor: pointer;
+  text-align: left;
+  line-height: 1.15;
+}
+.jf-city-chip__pin { color: var(--jf-red); flex-shrink: 0; }
+.jf-city-chip__text { display: flex; flex-direction: column; min-width: 0; }
+.jf-city-chip__label { font-size: 11px; font-weight: 500; color: #6b6b6b; }
+.jf-city-chip__city {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--jf-navy);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 150px;
+}
+.jf-city-chip__caret { color: var(--jf-navy); flex-shrink: 0; transition: transform 0.15s; }
+.jf-city-chip:hover .jf-city-chip__city { color: var(--jf-red); }
+.jf-city-chip:focus-visible { outline: 2px solid var(--jf-navy); outline-offset: 4px; border-radius: 6px; }
+
+/* Desktop: in the header row, before the cart */
+.header__icons .jf-city-chip--header {
+  padding: 6px 14px;
+  margin-right: 14px;
+  border: 1.5px solid rgba(37, 58, 120, 0.22);
+  border-radius: 999px;
+  background: #fff;
+}
+.header__icons .jf-city-chip--header:hover { border-color: var(--jf-red); }
+
+/* Mobile / tablet: slim bar under the header */
+.jf-city-bar {
+  background: #fff;
+  border-top: 1px solid rgba(37, 58, 120, 0.1);
+  border-bottom: 1px solid rgba(37, 58, 120, 0.1);
+  padding: 8px 16px;
+  display: flex;
+  justify-content: center;
+}
+.jf-city-chip--bar .jf-city-chip__text { flex-direction: row; align-items: baseline; gap: 6px; }
+.jf-city-chip--bar .jf-city-chip__label { font-size: 14px; color: #555; }
+.jf-city-chip--bar .jf-city-chip__city { font-size: 15px; max-width: 60vw; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(188, 32, 38, 0.5); }
+
+/* Pop-up */
+.jf-city-modal[hidden] { display: none !important; }
+.jf-city-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1400; /* above header, cart drawer, nudge and office map */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+html.jf-city-open { overflow: hidden; }
+.jf-city-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 24, 52, 0.62);
+  display: block;
+}
+.jf-city-modal__panel {
+  position: relative;
+  width: min(640px, 100%);
+  max-height: min(680px, calc(100vh - 32px));
+  max-height: min(680px, calc(100dvh - 32px));
+  display: flex;
+  flex-direction: column;
+  background: var(--jf-cream);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  outline: none;
+  font-family: var(--jf-font-ui);
+}
+.jf-city-modal__head {
+  background: linear-gradient(90deg, var(--jf-red) 0%, #6a2c4f 45%, var(--jf-navy) 100%);
+  color: #fff;
+  text-align: center;
+  padding: 22px 48px 18px;
+}
+.jf-city-modal__pin { color: #fff; display: block; margin: 0 auto 6px; }
+.jf-city-modal__title {
+  margin: 0;
+  color: #fff;
+  font-size: 26px;
+  line-height: 1.15;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.jf-city-modal__text { margin: 6px 0 0; font-size: 14px; color: rgba(255, 255, 255, 0.9); }
+.jf-city-modal__close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 1;
+}
+.jf-city-modal__close:hover { background: rgba(255, 255, 255, 0.3); }
+.jf-city-modal.is-required .jf-city-modal__close { display: none; }
+.jf-city-modal__search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 20px 6px;
+  padding: 0 16px;
+  min-height: 46px;
+  background: #fff;
+  border: 1.5px solid rgba(37, 58, 120, 0.25);
+  border-radius: 999px;
+  color: var(--jf-navy);
+}
+.jf-city-modal__search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: 16px; /* 16px stops iOS zooming in */
+  color: #222;
+}
+.jf-city-modal__list {
+  list-style: none;
+  margin: 0;
+  padding: 12px 20px 22px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.jf-city-modal__list li[hidden] { display: none; }
+.jf-city-modal__city {
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 10px;
+  border: 1.5px solid rgba(37, 58, 120, 0.2);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--jf-navy);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.jf-city-modal__city:hover,
+.jf-city-modal__city:focus-visible { border-color: var(--jf-red); color: var(--jf-red); outline: none; }
+.jf-city-modal__city[aria-pressed="true"] {
+  background: var(--jf-red);
+  border-color: var(--jf-red);
+  color: #fff;
+}
+.jf-city-modal__empty { margin: 0 20px 22px; text-align: center; color: #666; }
+@media screen and (max-width: 599px) {
+  .jf-city-modal { padding: 12px; }
+  .jf-city-modal__head { padding: 18px 44px 14px; }
+  .jf-city-modal__title { font-size: 22px; }
+  .jf-city-modal__text { font-size: 13px; }
+  .jf-city-modal__search { margin: 14px 14px 4px; }
+  .jf-city-modal__list { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 10px 14px 16px; gap: 8px; }
+  .jf-city-modal__city { min-height: 44px; font-size: 14px; }
+}
