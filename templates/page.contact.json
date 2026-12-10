@@ -35,7 +35,7 @@
           "type": "info",
           "settings": {
             "title": "Contact directly",
-            "content": "<p>contact@jadeedfoods.com<br>+92-51-111-JADEED</p>"
+            "content": "<p>info@jadeedfoods.com<br>+92-51-111-JADEED</p>"
           }
         },
         "i2": {
@@ -43,14 +43,14 @@
           "disabled": true,
           "settings": {
             "title": "Customer service",
-            "content": "<p>customercare@jadeedfoods.com<br>+92-51-111-JADEED</p>"
+            "content": "<p>info@jadeedfoods.com<br>+92-51-111-JADEED</p>"
           }
         },
         "i3": {
           "type": "info",
           "settings": {
             "title": "Work with us",
-            "content": "<p>Send your CV to our email:<br>career@jadeedfoods.com</p>"
+            "content": "<p>Send your CV to our email:<br>info@jadeedfoods.com</p>"
           }
         },
         "i4": {
@@ -58,7 +58,7 @@
           "disabled": true,
           "settings": {
             "title": "Media relations",
-            "content": "<p>media@jadeedfoods.com</p>"
+            "content": "<p>info@jadeedfoods.com</p>"
           }
         },
         "i5": {
@@ -72,7 +72,7 @@
           "type": "info",
           "settings": {
             "title": "Vendor support",
-            "content": "<p>vendorsupport@jadeedfoods.com</p>"
+            "content": "<p>info@jadeedfoods.com</p>"
           }
         }
       },

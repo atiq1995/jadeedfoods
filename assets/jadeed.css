@@ -1521,7 +1521,7 @@ cart-drawer .drawer__inner-empty {
 
 .jf-purity {
   position: relative;
-  background: var(--jf-red);
+  background: var(--jf-navy);
   color: var(--jf-white);
   text-align: center;
   min-height: min(50.78vw, 878px);
@@ -7995,3 +7995,35 @@ html.jf-city-open { overflow: hidden; }
   .jf-city-modal__list { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 10px 14px 16px; gap: 8px; }
   .jf-city-modal__city { min-height: 44px; font-size: 14px; }
 }
+
+/* Floating WhatsApp button (2026-12-10) */
+.jf-whatsapp {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 900; /* below cart drawer and pop-ups */
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.jf-whatsapp:hover,
+.jf-whatsapp:focus-visible {
+  transform: scale(1.07);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+  color: #fff;
+}
+.jf-whatsapp:focus-visible { outline: 3px solid var(--jf-navy); outline-offset: 3px; }
+html.jf-city-open .jf-whatsapp,
+html.jf-ship-nudge-open .jf-whatsapp { display: none; }
+@media screen and (max-width: 749px) {
+  .jf-whatsapp { right: 14px; bottom: 14px; width: 52px; height: 52px; }
+  .jf-whatsapp svg { width: 27px; height: 27px; }
+}
+@media print { .jf-whatsapp { display: none; } }
