@@ -8,8 +8,8 @@
           "settings": {
             "asset_file": "bundle-basmati-savings-1-v2.jpg",
             "title": "Basmati Savings Bundle #1",
-            "description": "Basmati Rice + Dhania powder + Garam masala powder + Lal mirch whole + Sabudana + Khashkhash",
-            "compare_price": "3,280",
+            "description": "Basmati Rice 5kg + Khashkhash 50g + Red Chilli Whole 60g + Sabudana 50g + Garam Masala 60g + Dhanya Powder 50g",
+            "compare_price": "3,275",
             "sale_price": "3,000",
             "product_handle": "basmati-savings-bundle-1",
             "variant_id": "46248722202693"
@@ -20,9 +20,9 @@
           "settings": {
             "asset_file": "bundle-basmati-savings-2-v2.jpg",
             "title": "Basmati Savings Bundle #2",
-            "description": "Basmati Rice + Salan masala + Kala namak + Lal mirch whole + Darchini + Methi dana",
-            "compare_price": "3,420",
-            "sale_price": "3,100",
+            "description": "Basmati Rice 5kg + Salan Masala 50g + Kala Namak 400g + Lal Mirch Whole 60g + Darchini 30g + Methi Dana 100g",
+            "compare_price": "3,290",
+            "sale_price": "3,010",
             "product_handle": "basmati-savings-bundle-2",
             "variant_id": "46248740487237"
           }
@@ -32,8 +32,8 @@
           "settings": {
             "asset_file": "bundle-sela-savings-1-v2.jpg",
             "title": "Sella Savings Bundle #1",
-            "description": "Sella Rice + Haldi powder + Lal mirch powder + Pink salt 800g + Meetha soda + Darchini powder",
-            "compare_price": "3,290",
+            "description": "Sella Rice 5kg + Haldi Powder 100g + Lal Mirch Powder 100g + Pink Salt 400g + Meetha Soda 50g + Darchini Powder 100g",
+            "compare_price": "3,220",
             "sale_price": "2,945",
             "product_handle": "sela-savings-bundle-1",
             "variant_id": "46248740716613"
@@ -42,9 +42,9 @@
         "b4": {
           "type": "bundle",
           "settings": {
-            "asset_file": "bundle-sela-savings-2-v2.jpg",
+            "asset_file": "bundle-sela-savings-2-v3.jpg",
             "title": "Sella Savings Bundle #2",
-            "description": "Sella Rice + Lal mirch powder + Zeera powder + Kala namak + Sabudana + Kalaunji",
+            "description": "Sella Rice 5kg + Lal Mirch Powder 100g + Zeera Powder 100g + Kala Namak 400g + Sabudana 50g + Kalonji 50g",
             "compare_price": "3,235",
             "sale_price": "2,960",
             "product_handle": "sela-savings-bundle-2",
@@ -56,7 +56,7 @@
           "settings": {
             "asset_file": "bundle-tabletop-savings-v2.jpg",
             "title": "Table top Savings Bundle",
-            "description": "Pink salt grinder + Black pepper grinder",
+            "description": "Pink Salt Grinder 180g + Black Pepper Grinder 80g",
             "compare_price": "1,750",
             "sale_price": "1,530",
             "product_handle": "tabletop-savings-bundle",
@@ -68,9 +68,9 @@
           "settings": {
             "asset_file": "bundle-spice-savings-v2.jpg",
             "title": "Spice Savings Bundle",
-            "description": "Lal mirch powder + Haldi powder + Dhaniya powder + Tamarind (Imli) whole + Curry powder + Kalaunji",
-            "compare_price": "1,145",
-            "sale_price": "1,008",
+            "description": "Lal Mirch Powder 100g + Haldi Powder 100g + Dhania Powder 100g + Kalonji 100g + Tamarind 50g + Salan Masala 50g",
+            "compare_price": "1,150",
+            "sale_price": "1,010",
             "product_handle": "spice-savings-bundle",
             "variant_id": "46248742060101"
           }
@@ -80,8 +80,8 @@
           "settings": {
             "asset_file": "bundle-basmati-cooking-oil-savings.jpg",
             "title": "Basmati + Cooking Oil Savings Bundle",
-            "description": "Basmati Rice 5kg + Jadeed Cooking Oil 1 x 5 carton + Black pepper powder + Dhara mirch (crushed red chilli)",
-            "compare_price": "6,110",
+            "description": "Basmati Rice 5kg + Cooking Oil 5 Litre Carton + Black Pepper Powder 50g + Dhara Mirch 80g",
+            "compare_price": "5,855",
             "sale_price": "5,500",
             "product_handle": "basmati-cooking-oil-savings-bundle",
             "variant_id": "46872942641221"
@@ -92,9 +92,9 @@
           "settings": {
             "asset_file": "bundle-sella-banaspati-savings.jpg",
             "title": "Sella + Banaspati Savings Bundle",
-            "description": "Sella Rice 10kg + Jadeed Banaspati 1kg x 5 carton + Meetha soda",
-            "compare_price": "7,525",
-            "sale_price": "6,770",
+            "description": "Sella Rice 5kg + Banaspati 5kg Carton + Meetha Soda 50g",
+            "compare_price": "5,275",
+            "sale_price": "4,985",
             "product_handle": "sella-banaspati-savings-bundle",
             "variant_id": "46872930254917"
           }
