@@ -1,6 +1,9 @@
 <section class="jf-legal-page">
   <div class="jf-container">
     <h1 class="jf-legal-page__title">{{ section.settings.title | default: page.title }}</h1>
+    {%- if section.settings.last_updated != blank -%}
+      <p class="jf-legal-page__updated">Last updated: {{ section.settings.last_updated | escape }}</p>
+    {%- endif -%}
     <div class="jf-legal-page__content rte">
       {% if section.settings.content != blank %}
         {{ section.settings.content }}
@@ -24,6 +27,7 @@
   "class": "section-jadeed-legal-page",
   "settings": [
     { "type": "text", "id": "title", "label": "Title override" },
+    { "type": "text", "id": "last_updated", "label": "Last updated date", "info": "Shown under the title, e.g. 8 December 2026. Leave empty to hide." },
     { "type": "richtext", "id": "content", "label": "Content override" }
   ],
   "presets": [{ "name": "Legal page content" }]

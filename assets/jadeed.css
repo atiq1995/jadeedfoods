@@ -4120,6 +4120,15 @@ main[data-template="cart"] .cart-item__error {
   margin: 0 0 clamp(28px, 4vw, 40px);
   line-height: 1;
 }
+.jf-legal-page__title:has(+ .jf-legal-page__updated) {
+  margin-bottom: 10px;
+}
+.jf-legal-page__updated {
+  text-align: center;
+  color: var(--jf-red);
+  font-size: clamp(16px, 1.6vw, 20px);
+  margin: 0 0 clamp(28px, 4vw, 40px);
+}
 .jf-legal-page__content {
   max-width: 980px;
   margin: 0 auto;
