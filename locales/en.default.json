@@ -542,7 +542,8 @@
   "shopify": {
     "checkout": {
       "contact": {
-        "company_label": "CNIC"
+        "company_label": "CNIC",
+        "optional_company_label": "CNIC number (optional)"
       }
     }
   }
