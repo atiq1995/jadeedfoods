@@ -22,6 +22,10 @@
           "type": "quick_link",
           "settings": { "label": "Terms & Conditions", "url": "/pages/terms-conditions" }
         },
+        "quick_tracking": {
+          "type": "quick_link",
+          "settings": { "label": "Order Tracking", "url": "/pages/order-tracking" }
+        },
         "quick_faqs": {
           "type": "quick_link",
           "settings": { "label": "FAQs", "url": "/pages/faqs" }
@@ -45,6 +49,7 @@
         "quick_policy",
         "quick_terms",
         "quick_faqs",
+        "quick_tracking",
         "company_about",
         "company_contact",
         "insta_1",
