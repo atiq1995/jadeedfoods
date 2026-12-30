@@ -7,12 +7,14 @@
     capture bg_srcset
       echo 'jadeed-lifestyle-group.jpg' | asset_img_url: '750x' | append: ' 750w, '
       echo 'jadeed-lifestyle-group.jpg' | asset_img_url: '1200x' | append: ' 1200w, '
+      echo 'jadeed-lifestyle-group.jpg' | asset_img_url: '1440x' | append: ' 1440w, '
       echo 'jadeed-lifestyle-group.jpg' | asset_url | append: ' 1727w'
     endcapture
   endif
   capture leaf_srcset
     echo 'jadeed-lifestyle-clean-aligned.jpg' | asset_img_url: '750x' | append: ' 750w, '
     echo 'jadeed-lifestyle-clean-aligned.jpg' | asset_img_url: '1200x' | append: ' 1200w, '
+    echo 'jadeed-lifestyle-clean-aligned.jpg' | asset_img_url: '1440x' | append: ' 1440w, '
     echo 'jadeed-lifestyle-clean-aligned.jpg' | asset_url | append: ' 1727w'
   endcapture
 %}

@@ -7,6 +7,8 @@
     capture hero_srcset
       echo 'HomePage.jpeg' | asset_img_url: '750x' | append: ' 750w, '
       echo 'HomePage.jpeg' | asset_img_url: '1100x' | append: ' 1100w, '
+      # Speed: 1200w lets 3x phones (390px wide = 1170px) skip the 1600px original.
+      echo 'HomePage.jpeg' | asset_img_url: '1200x' | append: ' 1200w, '
       echo 'HomePage.jpeg' | asset_url | append: ' 1600w'
     endcapture
   endif

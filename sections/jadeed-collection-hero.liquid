@@ -41,6 +41,18 @@
   endif
 %}
 
+{%- comment -%}
+  Speed: the banner is a CSS background, which browsers only discover late. Preload the
+  exact same URL(s) so it starts downloading immediately (same image, no visual change).
+{%- endcomment -%}
+{%- if hero_bg != blank -%}
+  {%- if hero_bg_small != blank -%}
+    <link rel="preload" as="image" href="{{ hero_bg_small }}" media="(max-width: 749px)" fetchpriority="high">
+    <link rel="preload" as="image" href="{{ hero_bg }}" media="(min-width: 750px)" fetchpriority="high">
+  {%- else -%}
+    <link rel="preload" as="image" href="{{ hero_bg }}" fetchpriority="high">
+  {%- endif -%}
+{%- endif -%}
 {%- if hero_bg_small != blank -%}
   <style>
     @media (max-width: 749px) {

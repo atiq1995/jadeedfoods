@@ -83,6 +83,30 @@
             endcapture
             assign img_url = img_url | strip
           endif
+
+          # Speed: smaller copies for desktop cards; the original file stays the largest option.
+          assign img_srcset = ''
+          assign img_is_svg = false
+          if img_url contains '.svg'
+            assign img_is_svg = true
+          endif
+          if block.settings.image == blank and img_url != blank and img_is_svg == false
+            if asset_file != blank
+              capture img_srcset
+                echo asset_file | asset_img_url: '600x' | append: ' 600w, '
+                echo asset_file | asset_img_url: '800x' | append: ' 800w, '
+                echo img_url | append: ' 1080w'
+              endcapture
+            elsif asset_key != blank
+              capture img_srcset
+                render 'jadeed-asset-url', key: asset_key, size: '600x'
+                echo ' 600w, '
+                render 'jadeed-asset-url', key: asset_key, size: '800x'
+                echo ' 800w, '
+                echo img_url | append: ' 1080w'
+              endcapture
+            endif
+          endif
         %}
 
         <a
@@ -95,6 +119,7 @@
             {% if img_url != blank %}
               <img
                 src="{{ img_url }}"
+                {% if img_srcset != blank %}srcset="{{ img_srcset | strip | strip_newlines }}" sizes="(min-width: 750px) 560px, 100vw"{% endif %}
                 alt="{{ card_title | escape }}"
                 width="800"
                 height="1000"

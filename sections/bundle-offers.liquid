@@ -15,11 +15,18 @@
           assign variant_id = block.settings.variant_id | strip
           assign product_handle = block.settings.product_handle | strip
           assign img_url = ''
+          assign img_srcset = ''
 
           if block.settings.image != blank
             assign img_url = block.settings.image | image_url: width: 1200
           elsif block.settings.asset_file != blank
             assign img_url = block.settings.asset_file | asset_url
+            # Speed: smaller copies for small cards; the full 1080px file stays the largest option.
+            capture img_srcset
+              echo block.settings.asset_file | asset_img_url: '400x' | append: ' 400w, '
+              echo block.settings.asset_file | asset_img_url: '700x' | append: ' 700w, '
+              echo img_url | append: ' 1080w'
+            endcapture
           endif
 
           if product_handle != blank
@@ -50,6 +57,7 @@
             {% if img_url != blank %}
               <img
                 src="{{ img_url }}"
+                {% if img_srcset != blank %}srcset="{{ img_srcset | strip }}" sizes="(min-width: 750px) 320px, 360px"{% endif %}
                 alt="{{ card_title | escape }}"
                 width="819"
                 height="1024"
